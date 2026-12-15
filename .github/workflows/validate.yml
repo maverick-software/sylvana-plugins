@@ -1,0 +1,22 @@
+name: Validate catalog
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'   # weekly: re-check external release assets
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Listings, packages and index are valid and current
+        run: node scripts/build-index.mjs --check --download
+      - name: Signature matches the index
+        if: hashFiles('catalog/index.json.sig') != ''
+        run: node scripts/keys.mjs verify

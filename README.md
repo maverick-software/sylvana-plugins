@@ -1,0 +1,40 @@
+# Sylvana plugin library
+
+The signed catalog behind **Plugins > Browse** in the Sylvana desktop app. Sylvana downloads
+`catalog/index.json`, checks its Ed25519 signature against keys built into the app, and only then
+shows the plugins. Installing one downloads its pinned package, checks its size and SHA-256 against
+the signed index, and opens the normal plugin review.
+
+## Layout
+| Path | What it holds |
+|---|---|
+| `plugins/<name>/` | A simple plugin: `plugin.json`, `mcp.json`, optional `skills/`, `listing.json` (card and access details), optional `logo.png` (PNG, up to 256×256, 200 KB), optional `README.md` |
+| `external/<name>.json` | A plugin kept in its own GitHub repo: its listing, `repository`, `version` and the pinned release asset (`download.url`, `size`, `sha256`) |
+| `revoked.json` | Withdrawn versions: `[{"name","versions":["1.0.0"] or ["*"],"reason"}]`. Sylvana turns them off on every PC at its next check |
+| `catalog/index.json` | Built by `scripts/build-index.mjs`. Never edit by hand |
+| `catalog/index.json.sig` | The signature, made on the maintainer's PC with the offline key |
+| `catalog/packages/` | Built ZIPs of the folder plugins |
+| `keys.json` | The public keys the app trusts (`current`, `standby`) |
+
+## Publishing a change (maintainer)
+1. Merge the reviewed pull request.
+2. `node scripts/build-index.mjs` builds the packages and the index (the serial goes up).
+3. `node scripts/keys.mjs sign <path to current.pem>` signs it. Keep the key offline.
+4. `node scripts/keys.mjs verify`, then commit and push `catalog/`.
+
+The app refuses an index older than one it has already used, so a withdrawn plugin can't come back
+through an old copy.
+
+## Rules for listings
+- Sylvana-authored plugins only for now (outside submissions are closed).
+- Every MCP server uses HTTPS, and every server host appears in `access.servers` with its sign-in type.
+- `access.zdr.status` is `not-eligible` unless the operator's terms confirm zero data retention; then
+  link them in `access.zdr.evidence`. ZDR workspaces only see `eligible` plugins.
+- Scripts must be declared with `access.scripts: true`. Hooks are not supported.
+- Names starting with `sylvana-`, `mcp-` or `skill-`, and built-in plugin names, are reserved.
+
+## First-time setup (maintainer, once)
+1. Create an empty **public** repository `maverick-software/sylvana-plugins` on GitHub (no README).
+2. In this folder: `node scripts/keys.mjs new <a folder outside this repo, ideally a USB drive>`.
+   This writes `current.pem` and `standby.pem` there and the public keys to `keys.json`.
+3. `node scripts/publish.mjs <that folder>\current.pem "First signed catalog"`.

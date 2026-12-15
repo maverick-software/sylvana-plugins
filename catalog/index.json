@@ -1,0 +1,56 @@
+{
+ "schema": 1,
+ "serial": 1,
+ "issued": "2026-12-15T00:55:33.764Z",
+ "plugins": [
+  {
+   "name": "microsoft-learn",
+   "version": "1.0.0",
+   "title": "Microsoft Learn",
+   "summary": "Search Microsoft's official documentation and code samples.",
+   "description": "Lets agents search and read Microsoft Learn: product docs, how-to guides and code samples for Azure, Microsoft 365, Windows, .NET and more. No sign-in is needed.",
+   "publisher": {
+    "name": "Sylvana",
+    "verified": true
+   },
+   "categories": [
+    "Search and research"
+   ],
+   "tags": [
+    "documentation",
+    "microsoft",
+    "azure",
+    "developer"
+   ],
+   "access": {
+    "servers": [
+     {
+      "host": "learn.microsoft.com",
+      "operator": "Microsoft",
+      "auth": "none"
+     }
+    ],
+    "reads": [
+     "Only the search text an agent sends"
+    ],
+    "writes": [],
+    "zdr": {
+     "status": "not-eligible"
+    },
+    "scripts": false
+   },
+   "license": "MIT",
+   "reviewed": "2026-12-15",
+   "source": {
+    "kind": "folder",
+    "url": "https://github.com/maverick-software/sylvana-plugins/tree/main/plugins/microsoft-learn"
+   },
+   "download": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/catalog/packages/microsoft-learn-1.0.0.zip",
+    "size": 483,
+    "sha256": "26b426d3e76944c611a28a4b790d132a9c5dc5dd64921b7e1b5eb50703ec0352"
+   }
+  }
+ ],
+ "revoked": []
+}

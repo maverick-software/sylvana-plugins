@@ -1,0 +1,17 @@
+{
+ "title": "Microsoft Learn",
+ "summary": "Search Microsoft's official documentation and code samples.",
+ "description": "Lets agents search and read Microsoft Learn: product docs, how-to guides and code samples for Azure, Microsoft 365, Windows, .NET and more. No sign-in is needed.",
+ "publisher": {"name": "Sylvana", "verified": true},
+ "categories": ["Search and research"],
+ "tags": ["documentation", "microsoft", "azure", "developer"],
+ "access": {
+  "servers": [{"host": "learn.microsoft.com", "operator": "Microsoft", "auth": "none"}],
+  "reads": ["Only the search text an agent sends"],
+  "writes": [],
+  "zdr": {"status": "not-eligible"},
+  "scripts": false
+ },
+ "license": "MIT",
+ "reviewed": "2026-12-15"
+}
