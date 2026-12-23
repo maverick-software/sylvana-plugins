@@ -12,15 +12,18 @@ the signed index, and opens the normal plugin review.
 | `external/<name>.json` | A plugin kept in its own GitHub repo: its listing, `repository`, `version` and the pinned release asset (`download.url`, `size`, `sha256`) |
 | `revoked.json` | Withdrawn versions: `[{"name","versions":["1.0.0"] or ["*"],"reason"}]`. Sylvana turns them off on every PC at its next check |
 | `catalog/index.json` | Built by `scripts/build-index.mjs`. Never edit by hand |
-| `catalog/index.json.sig` | The signature, made on the maintainer's PC with the offline key |
+| `catalog/index.json.sig` | The signature, made by the Publish catalog workflow after the maintainer approves |
 | `catalog/packages/` | Built ZIPs of the folder plugins |
 | `keys.json` | The public keys the app trusts (`current`, `standby`) |
 
 ## Publishing a change (maintainer)
-1. Merge the reviewed pull request.
-2. `node scripts/build-index.mjs` builds the packages and the index (the serial goes up).
-3. `node scripts/keys.mjs sign <path to current.pem>` signs it. Keep the key offline.
-4. `node scripts/keys.mjs verify`, then commit and push `catalog/`.
+1. Merge the change into `main`.
+2. GitHub starts **Publish catalog** and waits. Open the run (Actions tab) and click **Review deployments > Approve**.
+3. It builds the packages and index, signs with the `current` key (the `CATALOG_SIGNING_KEY` secret of the
+   protected `catalog-publish` environment, usable only from `main`), verifies, and commits `catalog/`.
+
+To publish by hand instead (for example after moving the key off GitHub):
+`node scripts/publish.mjs <path to current.pem> "message"`.
 
 The app refuses an index older than one it has already used, so a withdrawn plugin can't come back
 through an old copy.
@@ -33,11 +36,12 @@ through an old copy.
 - Scripts must be declared with `access.scripts: true`. Hooks are not supported.
 - Names starting with `sylvana-`, `mcp-` or `skill-`, and built-in plugin names, are reserved.
 
-## First-time setup (maintainer, once)
-1. Create an empty **public** repository `maverick-software/sylvana-plugins` on GitHub (no README).
-2. In this folder: `node scripts/keys.mjs new <a folder outside this repo, ideally a USB drive>`.
-   This writes `current.pem` and `standby.pem` there and the public keys to `keys.json`.
-3. `node scripts/publish.mjs <that folder>\current.pem "First signed catalog"`.
+## Keys
+- `current` signs. Its private key is the `CATALOG_SIGNING_KEY` environment secret, with a backup in LastPass.
+- `standby` is never on GitHub (LastPass only). The app trusts both, so if GitHub or the current key is ever in
+  doubt, sign with standby by hand and remove `current` from the app in its next release.
+- Anyone who can act as the maintainer on GitHub can approve a publish, so protect that account with a passkey.
+- Never paste a private key into an issue, chat, log or this repository.
 
 ## Plugins with their own API tools (Sylvana 0.46.104+)
 

@@ -2,7 +2,7 @@
 //   node scripts/keys.mjs new <folder outside this repo>   creates current.pem and standby.pem there and prints the public keys
 //   node scripts/keys.mjs sign <current.pem> [key id]       writes catalog/index.json.sig (key id defaults to "current")
 //   node scripts/keys.mjs verify                             checks catalog/index.json.sig against keys.json
-// Keep the .pem files offline (a USB drive or password manager), never in this repository or in GitHub.
+// Never put a private key in this repository, an issue or a log. current lives in the catalog-publish environment secret (backup in LastPass); standby stays in LastPass only.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

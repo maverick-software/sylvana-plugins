@@ -1,0 +1,50 @@
+# Signs and publishes the catalog (Charles, 2026-12-23: sign on GitHub, each publish waits for his Approve).
+# The private key is the CATALOG_SIGNING_KEY secret of the "catalog-publish" environment, which only the
+# main branch may use and which needs a required reviewer's approval before this job starts. A backup of the
+# key is kept in LastPass; the app also trusts a standby key that is never on GitHub, for moving off it later.
+name: Publish catalog
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/**', 'external/**', 'revoked.json', 'keys.json', 'catalog.config.json', 'scripts/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-catalog
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: catalog-publish
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build packages and index
+        run: node scripts/build-index.mjs --download
+      - name: Sign when the index changed or has no valid signature
+        env:
+          KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          if git diff --quiet -- catalog && node scripts/keys.mjs verify >/dev/null 2>&1; then
+            echo "Catalog already published and signed."; exit 0
+          fi
+          if [ -z "$KEY" ]; then echo "CATALOG_SIGNING_KEY is not set on the catalog-publish environment."; exit 1; fi
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/current.pem"
+          node scripts/keys.mjs sign "$RUNNER_TEMP/current.pem"
+          rm -f "$RUNNER_TEMP/current.pem"
+          node scripts/keys.mjs verify
+          node scripts/build-index.mjs --check
+      - name: Commit the signed catalog
+        run: |
+          git add catalog
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "sylvana-catalog[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish plugin library (serial $(node -p "require('./catalog/index.json').serial"))"
+          git push origin HEAD:main
