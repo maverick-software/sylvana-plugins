@@ -5,6 +5,12 @@ The signed catalog behind **Plugins > Browse** in the Sylvana desktop app. Sylva
 shows the plugins. Installing one downloads its pinned package, checks its size and SHA-256 against
 the signed index, and opens the normal plugin review.
 
+The library is switched on in the first Sylvana release after 0.46.104. Until then, install a plugin from its file with
+Plugins > Add.
+
+**A service's tools go in its plugin, never in Sylvana's code.** That is how a tool can change here, or in the plugin's
+own repo, without a new Sylvana. How to write a plugin: https://app.sylvana.dev/developers/plugins.
+
 ## Layout
 | Path | What it holds |
 |---|---|
@@ -45,7 +51,11 @@ through an old copy.
 
 ## Plugins with their own API tools (Sylvana 0.46.104+)
 
-A server in `mcp.json` can list its own web API tools under `extensions["com.sylvana"].api`. The build checks
-them (auth `none` or `apiKey`, matching the `auth` you give that host in `access.servers`) and writes
-`access.apiTools` into the index itself, so leave that field out of `listing.json`. Tools that use DELETE or
-are marked `destructive` are shown as able to delete data.
+When a service has a web API and no MCP server, or its MCP server lacks some tools, a server in `mcp.json` can list the
+tools itself under `extensions["com.sylvana"].api`. The build checks them (auth `none` or `apiKey`, matching the `auth`
+you give that host in `access.servers`) and writes `access.apiTools` into the index itself, so leave that field out of
+`listing.json`. Tools that use DELETE or are marked `destructive` are shown as able to delete data.
+
+- Name a deleting tool plainly (`delete_...`, `purge_...`): the name is what makes Sylvana ask before it runs.
+- Name a sending tool `send_...`, so the agent's Sending setting applies to it.
+- To change a tool, raise `version` in `plugin.json` and publish. "Always allow" ends for a tool that changed.
