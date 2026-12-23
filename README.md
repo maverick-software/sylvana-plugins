@@ -53,7 +53,7 @@ through an old copy.
 ## Every tool can be turned off or made to ask (Sylvana 0.46.106+)
 
 On a plugin's page, a workspace administrator can turn off any tool, or keep it on and choose **Allow Full Access** or
-**Require Approval**. Deleting tools start on Require Approval, the rest on Allow Full Access. Each skill has a switch too. Sylvana does this for every plugin, so nothing goes in the package or
+**Require Approval**. Deleting tools start on Require Approval, the rest on Allow Full Access. Each skill has a switch too. These settings apply only to the desktop app where they are set. Sylvana does this for every plugin, so nothing goes in the package or
 in `listing.json`. Before publishing, check that:
 
 - No tool does several jobs (one that takes an `action`, or an `execute` tool). One switch would cover them all.
