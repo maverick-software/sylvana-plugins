@@ -34,11 +34,42 @@ function listing(where, l) {
   if (!['eligible', 'not-eligible'].includes(a.zdr?.status)) fail(where, 'access.zdr.status must be eligible or not-eligible');
   if (a.zdr?.status === 'eligible' && !https(a.zdr.evidence ?? '')) fail(where, 'a ZDR-safe listing needs an https evidence link');
 }
-function servers(where, mcp, hosts) {
+// Plugins that define their own API tools (Sylvana 0.46.104+): server extensions com.sylvana.api. Sylvana's
+// own check (connector_consent/inspection/api_tools.rs) is the authority; this catches mistakes before signing
+// and returns what the index discloses: every tool, and which can delete data (DELETE or destructive).
+const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
+const AUTH = {none: 'none', apiKey: 'api-key'};
+function apiTools(where, id, s, servers) {
+  const api = s.extensions?.['com.sylvana']?.api;
+  if (!api) return [];
+  const auth = s.extensions?.['com.openai']?.auth?.type, listed = servers.find(x => x.host === new URL(s.url).hostname);
+  if (!AUTH[auth]) fail(where, `server ${id}: API tools need auth type none or apiKey`);
+  else if (listed && listed.auth !== AUTH[auth]) fail(where, `server ${id}: access.servers auth for ${listed.host} must be ${AUTH[auth]}`);
+  if (Object.keys(api).some(k => !['check', 'tools'].includes(k))) fail(where, `server ${id}: com.sylvana.api may only have check and tools`);
+  const tools = Array.isArray(api.tools) ? api.tools : [];
+  if (!tools.length || tools.length > 200) fail(where, `server ${id}: com.sylvana.api.tools must list 1 to 200 tools`);
+  const names = new Set(), path = p => typeof p === 'string' && p.startsWith('/') && !/:\/\/|\.\.|[?#\s\\]/.test(p);
+  if (api.check !== undefined && (!path(api.check) || api.check.includes('{'))) fail(where, `server ${id}: check must be a plain path`);
+  return tools.map(t => {
+    const name = t?.name;
+    if (typeof name !== 'string' || !/^[a-z][a-z0-9_]{0,63}$/.test(name) || names.has(name)) fail(where, `server ${id}: tool names must be unique snake_case`);
+    names.add(name);
+    if (!METHODS.includes(t?.method)) fail(where, `server ${id}: tool ${name} method must be one of ${METHODS.join(', ')}`);
+    if (!path(t?.path)) fail(where, `server ${id}: tool ${name} path must start with / and stay on the server`);
+    if (typeof t?.description !== 'string' || !t.description.trim()) fail(where, `server ${id}: tool ${name} needs a description`);
+    if (t?.destructive !== undefined && (typeof t.destructive !== 'boolean' || t.method === 'GET')) fail(where, `server ${id}: tool ${name} destructive must be true or false, and not on GET`);
+    return {server: id, name, method: t?.method, deletes: t?.method === 'DELETE' || t?.destructive === true, uploads: t?.upload !== undefined};
+  });
+}
+function servers(where, mcp, l) {
+  const listed = l.access?.servers ?? [], hosts = listed.map(s => s.host), tools = [];
   for (const [id, s] of Object.entries(mcp?.mcpServers ?? {})) {
     if (!https(s.url ?? '')) fail(where, `server ${id} must use https`);
     else if (!hosts.includes(new URL(s.url).hostname)) fail(where, `server ${id} host ${new URL(s.url).hostname} is not in access.servers`);
+    else tools.push(...apiTools(where, id, s, listed));
   }
+  if (l.access?.apiTools !== undefined) fail(where, 'access.apiTools is written by the build; leave it out of listing.json');
+  return tools;
 }
 function files(dir, base = dir) {
   return fs.readdirSync(dir, {withFileTypes: true}).flatMap(e => e.isDirectory() ? files(path.join(dir, e.name), base) : [path.relative(base, path.join(dir, e.name)).split(path.sep).join('/')]);
@@ -56,8 +87,7 @@ for (const name of fs.existsSync(path.join(root, 'plugins')) ? fs.readdirSync(pa
   if (!/^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$/.test(manifest.version ?? '')) fail(where, 'plugin.json version must be semantic (1.2.3)');
   if (!mcp) fail(where, 'mcp.json is required (skill-only packages belong in Skills)');
   listing(where, l);
-  const hosts = (l.access?.servers ?? []).map(s => s.host);
-  servers(where, mcp, hosts);
+  const tools = servers(where, mcp, l);
   const all = files(dir).filter(f => f !== 'listing.json' && f !== 'logo.png' && f !== 'README.md');
   const scripts = all.filter(f => SCRIPT.test(f));
   if (scripts.length && l.access?.scripts !== true) fail(where, `contains scripts (${scripts.join(', ')}); set access.scripts to true and describe them`);
@@ -71,7 +101,9 @@ for (const name of fs.existsSync(path.join(root, 'plugins')) ? fs.readdirSync(pa
   const bytes = zip(Object.fromEntries(all.map(f => [f, read(`${where}/${f}`)])));
   const file = `catalog/packages/${name}-${manifest.version}.zip`;
   packages[file] = bytes;
-  entries.push({name, version: manifest.version, ...pick(l), logo, source: {kind: 'folder', url: `${TREE}${where}`},
+  const listed = pick(l);
+  if (tools.length) listed.access = {...listed.access, apiTools: tools};
+  entries.push({name, version: manifest.version, ...listed, logo, source: {kind: 'folder', url: `${TREE}${where}`},
     download: {url: `${RAW}${file}`, size: bytes.length, sha256: sha256(bytes)}});
 }
 for (const file of fs.existsSync(path.join(root, 'external')) ? fs.readdirSync(path.join(root, 'external')).sort() : []) {

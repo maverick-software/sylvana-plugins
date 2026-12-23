@@ -38,3 +38,10 @@ through an old copy.
 2. In this folder: `node scripts/keys.mjs new <a folder outside this repo, ideally a USB drive>`.
    This writes `current.pem` and `standby.pem` there and the public keys to `keys.json`.
 3. `node scripts/publish.mjs <that folder>\current.pem "First signed catalog"`.
+
+## Plugins with their own API tools (Sylvana 0.46.104+)
+
+A server in `mcp.json` can list its own web API tools under `extensions["com.sylvana"].api`. The build checks
+them (auth `none` or `apiKey`, matching the `auth` you give that host in `access.servers`) and writes
+`access.apiTools` into the index itself, so leave that field out of `listing.json`. Tools that use DELETE or
+are marked `destructive` are shown as able to delete data.
