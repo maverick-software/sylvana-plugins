@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cloudways",
+  "version": "1.0.3",
+  "description": "Cloudways servers, applications, domains, caches, backups, monitoring and deployments through Cloudways' official MCP server. Connect with a Cloudways Personal Access Token (profile menu > API Integration).",
+  "homepage": "https://www.cloudways.com/blog/remote-mcp/",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Cloudways",
+        "category": "Developer tools",
+        "shortDescription": "Manage Cloudways servers and apps.",
+        "developerName": "Cloudways",
+        "websiteURL": "https://www.cloudways.com",
+        "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFEAAABRCAYAAACqj0o2AAAEtElEQVR42u2b3WscZRSHn6aTptvWXVM3bdo0KcYSDaGD1ZY4flSGYMFPRBS86IX0QvRCUPwPxAu9FwRpkYKiiL2wiEpUxlJ1bK3aTpoq1gZrm9JSa20j2SbZqhdzFobJVjezM7M7y3lgWMKGmXd+c+a85/zed0FRFEVRFEVRFEVRFEVRFEVRFEVZKIuyOGjTcpYAXcAtwGZgIzAAFIEc0AHMABeAs8BPwGHgO+AEcMVz7dm4xmPEeGPLUtJwKbBGBLwNGAI2AOuAQuh/i8ANQF6EzQMrRdTJpojEQETcJJ9p0AkMA1uBXqC9xmAoA3PAUWAPsBc4EUdE1itiF/A8cB+QRiRelUjsEjGj8htwEHgX+NRz7cuNfJ2LIuCWjKXVPjk6gXbTckY91/6jUSLOAD/La5WL+Ub/DuTAXEJijlQ0MC1nr+fa040Q8SzwJjAGrAaWALMx3uR1kvsGEozKuyRfnjEt55soObIuET3XnjYtZ7/MdnmgLcYozAOPyMSRJAZwJ/C0lETjLVMnmpYzCLwkObeQwiUvAi8DOxc60bQ1qYDLgDuA21MSsFI6bQW2SOmW/OssFzJivpGyfG6UpN+b8vMbBr4H3IXkdiOCcOuATUC3dAFJMCh5Km265QEuB6aTisQC8CiwA7g5xsHPhf5uTyDKa2U9YJqWs7/WmbotQskxKAIaMR650NEoAZEU8iQwYlrOyiQicUrckH1AfwwDrrwya+ts4+KkCGwDeoC7Tcv5EjjwXx3NoggTSo/MnEMxdDsdUkjfI21Ys1ECvpYe+2PPtSdjqxOlBFkeg5kwDDwnk0iB5qQMnALeAd7yXPvHpim2TcsZAp4FHm7SKKzm/OwBXvNceyL4xeIGCdgDvABsl547CxQkT06v7n3q13Ond0/Nm1gSKp6v1RlsT7GdI2YLbQdwUvLkvNn5MSk01yc8kBVSJvWTTQak/BnzXHs8LOIzYgsZKP+HBRw2Lee459qzwWJ7jWpTM0PArZV0FIy696Un7ktobQRglfSnrcCNkpLOB0XcJe1ct8zaVxO48APA4y0iYl6EPGAEXOoJYCJhj3BDC73SBWlXm9OUzQjtUmmoiHWwuOKnGlUW41cFzNZ/qH2dpgScDC87Bs7Zl0IN2hCMUM4awffSVkQ4z3HgdXx7vdo512aoxaNGW/BCOBKXSsfyYMSCuw/4xLScowFHuFPOuY3kFuAbxbS0f/NyYj2uci7id1nlDHAsHIlX8HcyfC410ELowN9Ocjq0LjEF/CLn7MI3Yov4FnyW28uSlIOTYRHLwChwJOKug7/wzUsCtedl03I+DJ1zM/CiFKpZ5SDwlQRe+qaseImvAg9l0AqrROErwK7KckHqdaJc+G38tYtSxgQsy7i/CK63NKrY3gd8Fn79M8AxYCdwKK5tJP34rk9nBLOihL+X+pI83SxMMt8CbwCj4YbCqEPAJ4D78X3IOaLZY9dnQLyLgAfsBj6otv4cNQI2iYD3tmhfXNlYdQr4CHgPOHStnbRRRTwP/NmC4l0CzuH/1uUHqZuPVFtrjkvEccDE/10IMezNbiQzkqd/l1ZuTHKgJ/eqKIqiKIqiKIqiKIqiKIqiKIoS5F8iiCXSY6V95gAAAABJRU5ErkJggg=="
+      }
+    }
+  }
+}

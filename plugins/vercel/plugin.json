@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vercel",
+  "version": "1.0.1",
+  "description": "Vercel projects, deployments, environment variables, domains, storage, logs and documentation through Vercel's official MCP server.",
+  "homepage": "https://vercel.com/docs/mcp/vercel-mcp",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Vercel",
+        "category": "Developer tools",
+        "shortDescription": "Deployments, logs and projects from your Vercel teams.",
+        "developerName": "Vercel",
+        "websiteURL": "https://vercel.com"
+      }
+    }
+  }
+}

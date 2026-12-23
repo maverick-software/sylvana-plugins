@@ -1,0 +1,999 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "robotomail": {
+      "type": "streamable-http",
+      "url": "https://robotomail.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "cimd"
+            },
+            "defaultScopes": [
+              "mail:read",
+              "mail:send",
+              "offline_access"
+            ]
+          }
+        }
+      }
+    },
+    "api": {
+      "type": "streamable-http",
+      "url": "https://api.robotomail.com/v1",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "apiKey",
+            "key": {
+              "label": "Robotomail API key",
+              "header": "Authorization",
+              "format": "Bearer {value}",
+              "helpUrl": "https://robotomail.com/docs/authentication"
+            }
+          }
+        },
+        "com.sylvana": {
+          "api": {
+            "check": "/mailboxes",
+            "tools": [
+              {
+                "name": "list_mailboxes",
+                "description": "List every mailbox with its id, address, display name, status and send counts.",
+                "method": "GET",
+                "path": "/mailboxes",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_mailbox",
+                "description": "Get one mailbox's details.",
+                "method": "GET",
+                "path": "/mailboxes/{mailboxId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The mailbox's id, from list_mailboxes."
+                    }
+                  },
+                  "required": [
+                    "mailboxId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "create_mailbox",
+                "description": "Create a new mailbox (email address). Without domainId it is made on Robotomail's shared domain; with a verified custom domain's id it is made on that domain. Fails when the plan's mailbox limit is reached.",
+                "method": "POST",
+                "path": "/mailboxes",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64,
+                      "pattern": "^[A-Za-z0-9._-]+$",
+                      "description": "The part before the @, such as \"support\"."
+                    },
+                    "domainId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "A verified custom domain's id, from list_domains."
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "maxLength": 255,
+                      "description": "The From name people see."
+                    }
+                  },
+                  "required": [
+                    "address"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "update_mailbox",
+                "description": "Change a mailbox's From display name, or pause it (PAUSED) and turn it back on (ACTIVE).",
+                "method": "PATCH",
+                "path": "/mailboxes/{mailboxId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The mailbox's id, from list_mailboxes."
+                    },
+                    "displayName": {
+                      "type": "string",
+                      "maxLength": 255
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ACTIVE",
+                        "PAUSED"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "mailboxId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "delete_mailbox",
+                "description": "Delete a mailbox. This cannot be undone; pausing it with update_mailbox keeps it.",
+                "method": "DELETE",
+                "path": "/mailboxes/{mailboxId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The mailbox's id, from list_mailboxes."
+                    }
+                  },
+                  "required": [
+                    "mailboxId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_messages",
+                "description": "List a mailbox's messages, newest first, by direction, thread or date, with their text and headers. Use a small limit. get_message reads just one.",
+                "method": "GET",
+                "path": "/mailboxes/{mailboxId}/messages",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The mailbox's id, from list_mailboxes."
+                    },
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "INBOUND",
+                        "OUTBOUND"
+                      ]
+                    },
+                    "threadId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "Only this thread, from list_threads."
+                    },
+                    "since": {
+                      "type": "string",
+                      "maxLength": 40,
+                      "description": "Only messages after this time, such as 2026-12-23T00:00:00Z."
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "default": 20
+                    },
+                    "offset": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "default": 0
+                    }
+                  },
+                  "required": [
+                    "mailboxId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_message",
+                "description": "Read one message in full: text, HTML, headers, recipients and its attachments' ids.",
+                "method": "GET",
+                "path": "/mailboxes/{mailboxId}/messages/{messageId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The mailbox's id, from list_mailboxes."
+                    },
+                    "messageId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The message's id field from list_messages, not its messageId field."
+                    }
+                  },
+                  "required": [
+                    "mailboxId",
+                    "messageId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "send_email",
+                "description": "Send an email from a mailbox, right away, with optional HTML, Cc, Bcc, attachments and custom headers. To reply in a thread, set inReplyTo to the messageId of the message being answered; Robotomail adds the quoted original itself. Never repeat a send whose result is unknown; check list_messages first.",
+                "method": "POST",
+                "path": "/mailboxes/{mailboxId}/messages",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The mailbox's id, from list_mailboxes."
+                    },
+                    "to": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 50,
+                      "items": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 320
+                      },
+                      "description": "Who it goes to."
+                    },
+                    "subject": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 998
+                    },
+                    "bodyText": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "The plain-text message."
+                    },
+                    "bodyHtml": {
+                      "type": "string",
+                      "description": "The same message as HTML."
+                    },
+                    "cc": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 50,
+                      "items": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 320
+                      },
+                      "description": "Copied openly."
+                    },
+                    "bcc": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 50,
+                      "items": {
+                        "type": "string",
+                        "minLength": 3,
+                        "maxLength": 320
+                      },
+                      "description": "Copied privately."
+                    },
+                    "inReplyTo": {
+                      "type": "string",
+                      "maxLength": 998,
+                      "pattern": "^[^\\r\\n]+$",
+                      "description": "The messageId (not the id) of the message this answers, copied exactly as list_messages or get_message shows it."
+                    },
+                    "attachments": {
+                      "type": "array",
+                      "maxItems": 10,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                        "description": "An attachment's id, from upload_attachment."
+                      },
+                      "description": "Up to 10 uploads, 25 MB in all."
+                    },
+                    "headers": {
+                      "type": "object",
+                      "maxProperties": 20,
+                      "additionalProperties": {
+                        "type": "string",
+                        "maxLength": 2000
+                      },
+                      "description": "Only List-Unsubscribe, List-Unsubscribe-Post and names starting X-Custom- or X-Robotomail- are kept."
+                    }
+                  },
+                  "required": [
+                    "mailboxId",
+                    "to",
+                    "subject",
+                    "bodyText"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_threads",
+                "description": "List a mailbox's conversations (up to 50, most recent).",
+                "method": "GET",
+                "path": "/mailboxes/{mailboxId}/threads",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The mailbox's id, from list_mailboxes."
+                    }
+                  },
+                  "required": [
+                    "mailboxId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_thread",
+                "description": "Read a whole conversation with its messages.",
+                "method": "GET",
+                "path": "/mailboxes/{mailboxId}/threads/{threadId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The mailbox's id, from list_mailboxes."
+                    },
+                    "threadId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The thread's id, from list_threads."
+                    }
+                  },
+                  "required": [
+                    "mailboxId",
+                    "threadId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "upload_attachment",
+                "description": "Upload a file to attach to an email, then pass the returned id in send_email's attachments. Give file_path for a file attached to this chat or one you made in it, or text to make a small text file. Up to 20 MB.",
+                "method": "POST",
+                "path": "/attachments",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "file_path": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000,
+                      "description": "The file's full path on this PC."
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "The file's contents, when there is no file_path. Needs filename."
+                    },
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255,
+                      "description": "The name the recipient sees. Defaults to the file's own name."
+                    },
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The mailbox that will send it. Needed when the API key is limited to some mailboxes."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "upload": "file"
+              },
+              {
+                "name": "get_attachment",
+                "description": "Get an attachment's details and a download link that works for 24 hours.",
+                "method": "GET",
+                "path": "/attachments/{attachmentId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "attachmentId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The attachment's id, from get_message or upload_attachment."
+                    }
+                  },
+                  "required": [
+                    "attachmentId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "delete_attachment",
+                "description": "Delete an attachment and free its storage.",
+                "method": "DELETE",
+                "path": "/attachments/{attachmentId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "attachmentId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The attachment's id."
+                    }
+                  },
+                  "required": [
+                    "attachmentId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "wait_for_events",
+                "description": "Wait up to 40 seconds for new mail or delivery news and return what arrived. Without last_event_id it only sees what arrives after the call starts, and mail often arrives within seconds of a send. So after sending, pass last_event_id 0 for everything from the last hour (up to 100 events), and after that pass the last event's id so nothing is missed.",
+                "method": "GET",
+                "path": "/events",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "Only this mailbox."
+                    },
+                    "events": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "message.received",
+                          "message.sent",
+                          "message.delivered",
+                          "message.bounced",
+                          "message.complaint"
+                        ]
+                      }
+                    },
+                    "seconds": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 40,
+                      "default": 20
+                    },
+                    "last_event_id": {
+                      "type": "string",
+                      "maxLength": 100,
+                      "pattern": "^[\\x21-\\x7e]+$"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "events": "message."
+              },
+              {
+                "name": "list_domains",
+                "description": "List custom domains and whether each is verified.",
+                "method": "GET",
+                "path": "/domains",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_domain",
+                "description": "Get a custom domain with the DNS records it needs and their status.",
+                "method": "GET",
+                "path": "/domains/{domainId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "domainId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The domain's id, from list_domains."
+                    }
+                  },
+                  "required": [
+                    "domainId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "create_domain",
+                "description": "Add a custom domain and get the DNS records to publish. Needs a paid plan.",
+                "method": "POST",
+                "path": "/domains",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 253,
+                      "description": "Such as example.com."
+                    }
+                  },
+                  "required": [
+                    "domain"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "verify_domain",
+                "description": "Check a custom domain's DNS records now.",
+                "method": "POST",
+                "path": "/domains/{domainId}/verify",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "domainId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The domain's id."
+                    }
+                  },
+                  "required": [
+                    "domainId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "delete_domain",
+                "description": "Remove a custom domain. Its mailboxes stop receiving mail.",
+                "method": "DELETE",
+                "path": "/domains/{domainId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "domainId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The domain's id."
+                    }
+                  },
+                  "required": [
+                    "domainId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_webhooks",
+                "description": "List webhooks.",
+                "method": "GET",
+                "path": "/webhooks",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_webhook",
+                "description": "Get one webhook.",
+                "method": "GET",
+                "path": "/webhooks/{webhookId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "webhookId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The webhook's id."
+                    }
+                  },
+                  "required": [
+                    "webhookId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "create_webhook",
+                "description": "Have Robotomail call an HTTPS address when mail arrives, is sent, delivered, bounces or is reported. The signing secret is returned only this once.",
+                "method": "POST",
+                "path": "/webhooks",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "pattern": "^https://",
+                      "maxLength": 2048
+                    },
+                    "events": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "message.received",
+                          "message.sent",
+                          "message.delivered",
+                          "message.bounced",
+                          "message.complaint"
+                        ]
+                      }
+                    },
+                    "mailboxId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "Only this mailbox. Leave out for the whole account."
+                    },
+                    "headers": {
+                      "type": "object",
+                      "maxProperties": 10,
+                      "additionalProperties": {
+                        "type": "string",
+                        "maxLength": 1024
+                      },
+                      "description": "Extra headers to send with each call."
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "events"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "update_webhook",
+                "description": "Change a webhook's address, events or headers, or pause (PAUSED) or resume (ACTIVE) it.",
+                "method": "PATCH",
+                "path": "/webhooks/{webhookId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "webhookId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The webhook's id."
+                    },
+                    "url": {
+                      "type": "string",
+                      "pattern": "^https://",
+                      "maxLength": 2048
+                    },
+                    "events": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "message.received",
+                          "message.sent",
+                          "message.delivered",
+                          "message.bounced",
+                          "message.complaint"
+                        ]
+                      }
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ACTIVE",
+                        "PAUSED"
+                      ]
+                    },
+                    "headers": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "maxProperties": 10,
+                      "additionalProperties": {
+                        "type": "string",
+                        "maxLength": 1024
+                      },
+                      "description": "Replaces the extra headers; null clears them."
+                    }
+                  },
+                  "required": [
+                    "webhookId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "delete_webhook",
+                "description": "Delete a webhook. Pausing it with update_webhook keeps it.",
+                "method": "DELETE",
+                "path": "/webhooks/{webhookId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "webhookId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The webhook's id."
+                    }
+                  },
+                  "required": [
+                    "webhookId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_webhook_deliveries",
+                "description": "List a webhook's 20 most recent deliveries and whether each arrived.",
+                "method": "GET",
+                "path": "/webhooks/{webhookId}/deliveries",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "webhookId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The webhook's id."
+                    }
+                  },
+                  "required": [
+                    "webhookId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_suppressions",
+                "description": "List addresses that are never emailed because they bounced, complained or were added by hand.",
+                "method": "GET",
+                "path": "/suppressions",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "create_suppression",
+                "description": "Stop all email to an address, for example when someone unsubscribes.",
+                "method": "POST",
+                "path": "/suppressions",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "reason": {
+                      "type": "string",
+                      "enum": [
+                        "BOUNCE",
+                        "COMPLAINT",
+                        "MANUAL"
+                      ],
+                      "default": "MANUAL"
+                    }
+                  },
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "delete_suppression",
+                "description": "Let a suppressed address be emailed again. Emailing addresses that bounced hurts delivery.",
+                "method": "DELETE",
+                "path": "/suppressions/{suppressionId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "suppressionId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The entry's id, from list_suppressions."
+                    }
+                  },
+                  "required": [
+                    "suppressionId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_account",
+                "description": "Get the account's plan, limits, storage and how much was sent and received.",
+                "method": "GET",
+                "path": "/account",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "start_plan_upgrade",
+                "description": "Get a checkout link for a paid plan. Nothing is charged until the account owner pays on that page.",
+                "method": "POST",
+                "path": "/billing/upgrade",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "plan": {
+                      "type": "string",
+                      "enum": [
+                        "developer",
+                        "solo",
+                        "growth",
+                        "scale"
+                      ],
+                      "default": "developer",
+                      "description": "\"developer\" is the Starter plan."
+                    },
+                    "period": {
+                      "type": "string",
+                      "enum": [
+                        "monthly",
+                        "annual"
+                      ],
+                      "default": "monthly"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "contact_support",
+                "description": "Write to Robotomail's support team about this account.",
+                "method": "POST",
+                "path": "/support",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "technical",
+                        "billing",
+                        "account",
+                        "other"
+                      ]
+                    },
+                    "subject": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 5000
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "subject",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "send_welcome_email",
+                "description": "Have Robotomail send its welcome email to the account owner.",
+                "method": "POST",
+                "path": "/account/welcome",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_api_keys",
+                "description": "List the account's API keys by name and access. The keys themselves are never shown.",
+                "method": "GET",
+                "path": "/api-keys",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "create_api_key",
+                "description": "Create an API key for another program. Limit it to the mailboxes it needs with mailboxIds; without them it has full access. The key is returned only this once, so save it only where the user asked.",
+                "method": "POST",
+                "path": "/api-keys",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "mailboxIds": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 100,
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                        "description": "The mailbox's id, from list_mailboxes."
+                      }
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "delete_api_key",
+                "description": "Revoke an API key. Whatever uses it stops working, and that can be this plugin.",
+                "method": "DELETE",
+                "path": "/api-keys/{keyId}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "keyId": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+                      "description": "The key's id, from list_api_keys."
+                    }
+                  },
+                  "required": [
+                    "keyId"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "delete_account",
+                "description": "Permanently delete the whole Robotomail account: every mailbox, message and domain. This cannot be undone.",
+                "method": "DELETE",
+                "path": "/account",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "confirm": {
+                      "type": "string",
+                      "enum": [
+                        "DELETE"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "confirm"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

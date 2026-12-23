@@ -1,0 +1,40 @@
+{
+  "title": "Vercel",
+  "summary": "Projects, deployments, domains and logs from your Vercel teams.",
+  "description": "Projects, deployments, environment variables, domains, firewall, storage, build and runtime logs, and documentation through Vercel's official MCP server. Sign in with your Vercel account and choose the teams agents may use.",
+  "publisher": {
+    "name": "Sylvana",
+    "verified": true
+  },
+  "categories": [
+    "Developer tools"
+  ],
+  "tags": [
+    "hosting",
+    "deployments",
+    "domains",
+    "logs",
+    "next.js"
+  ],
+  "access": {
+    "servers": [
+      {
+        "host": "mcp.vercel.com",
+        "operator": "Vercel",
+        "auth": "oauth"
+      }
+    ],
+    "reads": [
+      "Projects, deployments, logs, domains and settings of the teams you allow"
+    ],
+    "writes": [
+      "Deploys, changes and deletes projects, domains, environment variables and storage your account can manage"
+    ],
+    "zdr": {
+      "status": "not-eligible"
+    },
+    "scripts": false
+  },
+  "license": "MIT",
+  "reviewed": "2026-12-23"
+}
