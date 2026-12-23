@@ -61,3 +61,11 @@ you give that host in `access.servers`) and writes `access.apiTools` into the in
 - Name a deleting tool plainly (`delete_...`, `purge_...`): the name is what makes Sylvana ask before it runs.
 - Name a sending tool `send_...`, so the agent's Sending setting applies to it.
 - To change a tool, raise `version` in `plugin.json` and publish. "Always allow" ends for a tool that changed.
+
+## Real tool calls (listing.probe)
+
+A listing can name one harmless tool call: `"probe": {"server", "tool", "arguments", "expect"}`. CI calls it on
+servers listed with auth `none`, exactly the way Sylvana does (MCP 2026-07-28 with `Mcp-Method` and `Mcp-Name`
+headers, or the older initialize handshake), and fails unless the answer contains `expect`. A listed tool is not
+proof that calls work: Microsoft Learn listed its tools while refusing every call from Sylvana before 0.46.106.
+`minAppVersion` keeps a listing from being installed on an older Sylvana.

@@ -20,3 +20,7 @@ jobs:
       - name: Signature matches the index
         if: hashFiles('catalog/index.json.sig') != ''
         run: node scripts/keys.mjs verify
+      - name: Probe tests (stand-in server that requires Mcp-Name)
+        run: node --test scripts/probe.test.mjs
+      - name: Real tool calls on no-sign-in servers (listing.probe)
+        run: node scripts/probe.mjs

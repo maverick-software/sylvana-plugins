@@ -31,6 +31,8 @@ function listing(where, l) {
   const a = l.access ?? {};
   if (!Array.isArray(a.servers) || !a.servers.length) fail(where, 'access.servers must name every server host');
   for (const s of a.servers ?? []) if (!s.host || !['none', 'oauth', 'api-key'].includes(s.auth)) fail(where, `server ${s.host ?? '?'} needs host and auth (none, oauth or api-key)`);
+  if (l.minAppVersion !== undefined && !/^\d+\.\d+\.\d+$/.test(l.minAppVersion)) fail(where, 'minAppVersion must look like 0.46.106');
+  if (l.probe !== undefined && (typeof l.probe?.server !== 'string' || typeof l.probe?.tool !== 'string' || typeof l.probe?.expect !== 'string' || !l.probe.expect)) fail(where, 'probe needs server, tool and expect (see scripts/probe.mjs)');
   if (!['eligible', 'not-eligible'].includes(a.zdr?.status)) fail(where, 'access.zdr.status must be eligible or not-eligible');
   if (a.zdr?.status === 'eligible' && !https(a.zdr.evidence ?? '')) fail(where, 'a ZDR-safe listing needs an https evidence link');
 }
