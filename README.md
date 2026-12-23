@@ -40,6 +40,7 @@ through an old copy.
 - `access.zdr.status` is `not-eligible` unless the operator's terms confirm zero data retention; then
   link them in `access.zdr.evidence`. ZDR workspaces only see `eligible` plugins.
 - Scripts must be declared with `access.scripts: true`. Hooks are not supported.
+- Every tool does one job, so an administrator can turn it off or set it to Require Approval by itself (see below).
 - Names starting with `sylvana-`, `mcp-` or `skill-`, and built-in plugin names, are reserved.
 
 ## Keys
@@ -48,6 +49,17 @@ through an old copy.
   doubt, sign with standby by hand and remove `current` from the app in its next release.
 - Anyone who can act as the maintainer on GitHub can approve a publish, so protect that account with a passkey.
 - Never paste a private key into an issue, chat, log or this repository.
+
+## Every tool can be turned off or made to ask (Sylvana 0.46.106+)
+
+On a plugin's page, a workspace administrator can turn off any tool, or keep it on and choose **Allow Full Access** or
+**Require Approval**. Each skill has a switch too. Sylvana does this for every plugin, so nothing goes in the package or
+in `listing.json`. Before publishing, check that:
+
+- No tool does several jobs (one that takes an `action`, or an `execute` tool). One switch would cover them all.
+- Server and tool names are the same as in the last version. Settings are saved by name, so a renamed tool starts on
+  again, with full access. If a rename can't be avoided, say so in the plugin's README.
+- Descriptions say in the first sentence what can't be undone.
 
 ## Plugins with their own API tools (Sylvana 0.46.104+)
 
