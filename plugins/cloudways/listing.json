@@ -1,0 +1,40 @@
+{
+  "title": "Cloudways",
+  "summary": "Manage Cloudways servers, applications, backups and deployments.",
+  "description": "Servers, applications, domains, caches, backups, monitoring and deployments through Cloudways' official MCP server. Connect with a Cloudways Personal Access Token (profile menu > API Integration). The token's own permission level (read, limited or full) decides what agents can do.",
+  "publisher": {
+    "name": "Sylvana",
+    "verified": true
+  },
+  "categories": [
+    "Developer tools"
+  ],
+  "tags": [
+    "hosting",
+    "wordpress",
+    "servers",
+    "deployments",
+    "backups"
+  ],
+  "access": {
+    "servers": [
+      {
+        "host": "mcp.cloudways.com",
+        "operator": "Cloudways",
+        "auth": "api-key"
+      }
+    ],
+    "reads": [
+      "Servers, applications, domains, backups and monitoring data the token can see"
+    ],
+    "writes": [
+      "Creates, changes, restarts and deletes servers and applications when the token has full access"
+    ],
+    "zdr": {
+      "status": "not-eligible"
+    },
+    "scripts": false
+  },
+  "license": "MIT",
+  "reviewed": "2026-12-23"
+}
