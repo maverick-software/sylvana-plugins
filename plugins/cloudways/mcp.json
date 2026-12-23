@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "cloudways": {
+      "type": "streamable-http",
+      "url": "https://mcp.cloudways.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "apiKey",
+            "key": {
+              "label": "Access token",
+              "header": "X-Access-Token",
+              "helpUrl": "https://support.cloudways.com/en/articles/14654372-how-to-use-cloudways-mcp-server-for-ai-based-server-management"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -5,8 +5,9 @@ The signed catalog behind **Plugins > Browse** in the Sylvana desktop app. Sylva
 shows the plugins. Installing one downloads its pinned package, checks its size and SHA-256 against
 the signed index, and opens the normal plugin review.
 
-The library is switched on in the first Sylvana release after 0.46.104. Until then, install a plugin from its file with
-Plugins > Add.
+The library is switched on in Sylvana 0.46.105. Until then, install a plugin from its file with Plugins > Add. A plugin
+that was installed from a file is offered this library's version once that is newer, and keeps its sign-in, key and agent
+access as long as the server name, address and `auth` stay the same.
 
 **A service's tools go in its plugin, never in Sylvana's code.** That is how a tool can change here, or in the plugin's
 own repo, without a new Sylvana. How to write a plugin: https://app.sylvana.dev/developers/plugins.
@@ -41,6 +42,7 @@ through an old copy.
   link them in `access.zdr.evidence`. ZDR workspaces only see `eligible` plugins.
 - Scripts must be declared with `access.scripts: true`. Hooks are not supported.
 - Every tool does one job, so an administrator can turn it off or set it to Require Approval by itself (see below).
+- A plugin that needs a newer Sylvana says so with `minAppVersion` in `listing.json` (for example `"0.46.106"`).
 - Names starting with `sylvana-`, `mcp-` or `skill-`, and built-in plugin names, are reserved.
 
 ## Keys

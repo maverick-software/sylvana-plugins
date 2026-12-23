@@ -1,0 +1,48 @@
+{
+  "title": "Robotomail",
+  "summary": "Give agents their own mailboxes to read, send and organize email.",
+  "description": "Mailboxes, messages, threads, attachments, domains, webhooks and account tools from Robotomail. Sign in with your Robotomail account, add an API key, or both: signing in gives reading and sending, and the key adds the tools that manage mailboxes, domains, webhooks and the account.",
+  "publisher": {
+    "name": "Sylvana",
+    "verified": true
+  },
+  "categories": [
+    "Email and messaging"
+  ],
+  "tags": [
+    "email",
+    "mailbox",
+    "inbox",
+    "domains",
+    "webhooks"
+  ],
+  "access": {
+    "servers": [
+      {
+        "host": "api.robotomail.com",
+        "operator": "Robotomail",
+        "auth": "api-key"
+      },
+      {
+        "host": "robotomail.com",
+        "operator": "Robotomail",
+        "auth": "oauth"
+      }
+    ],
+    "reads": [
+      "Mailboxes, messages, threads and attachments",
+      "Domains, webhooks, suppressions, API keys and account details"
+    ],
+    "writes": [
+      "Sends email",
+      "Creates, changes and deletes mailboxes, domains, webhooks, suppressions and API keys",
+      "Can start a plan upgrade or delete the account"
+    ],
+    "zdr": {
+      "status": "not-eligible"
+    },
+    "scripts": false
+  },
+  "license": "MIT",
+  "reviewed": "2026-12-23"
+}

@@ -66,7 +66,14 @@ function servers(where, mcp, l) {
   for (const [id, s] of Object.entries(mcp?.mcpServers ?? {})) {
     if (!https(s.url ?? '')) fail(where, `server ${id} must use https`);
     else if (!hosts.includes(new URL(s.url).hostname)) fail(where, `server ${id} host ${new URL(s.url).hostname} is not in access.servers`);
-    else tools.push(...apiTools(where, id, s, listed));
+    else {
+      // Sylvana shows a plugin whose servers are all "none" as Active with no Sign in button (0.46.105), so the
+      // listing's auth must agree with the sign-in the package declares.
+      const host = new URL(s.url).hostname, want = {oauth: 'oauth', apiKey: 'api-key'}[s.extensions?.['com.openai']?.auth?.type];
+      const said = listed.find(x => x.host === host)?.auth;
+      if (want && said !== want) fail(where, `server ${id}: access.servers auth for ${host} must be ${want}, as the package signs in that way`);
+      tools.push(...apiTools(where, id, s, listed));
+    }
   }
   if (l.access?.apiTools !== undefined) fail(where, 'access.apiTools is written by the build; leave it out of listing.json');
   return tools;
