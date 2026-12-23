@@ -1,0 +1,602 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "serper": {
+      "type": "streamable-http",
+      "url": "https://google.serper.dev/",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "apiKey",
+            "key": {
+              "label": "Serper API key",
+              "header": "X-API-KEY",
+              "helpUrl": "https://serper.dev/api-key"
+            }
+          }
+        },
+        "com.sylvana": {
+          "api": {
+            "search": {
+              "tool": "search",
+              "query": "q",
+              "results": "organic",
+              "answer": "answerBox"
+            },
+            "tools": [
+              {
+                "name": "search",
+                "description": "Search Google. Returns results with links and snippets, plus the answer box, knowledge graph, related questions and searches when Google shows them.",
+                "method": "POST",
+                "path": "/search",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "What to search for. Google operators such as site: and quotes work."
+                    },
+                    "gl": {
+                      "type": "string",
+                      "description": "Country to search from, as a two-letter code such as us or gb."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    },
+                    "location": {
+                      "type": "string",
+                      "description": "Place to search from, such as Austin, Texas, United States."
+                    },
+                    "num": {
+                      "type": "integer",
+                      "description": "How many results. More than 10 can cost more credits.",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "page": {
+                      "type": "integer",
+                      "description": "Page of results, from 1.",
+                      "minimum": 1
+                    },
+                    "tbs": {
+                      "type": "string",
+                      "description": "Only results from the past hour, day, week, month or year.",
+                      "enum": [
+                        "qdr:h",
+                        "qdr:d",
+                        "qdr:w",
+                        "qdr:m",
+                        "qdr:y"
+                      ]
+                    },
+                    "autocorrect": {
+                      "type": "boolean",
+                      "description": "Correct spelling mistakes in the query."
+                    }
+                  },
+                  "required": [
+                    "q"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "search_images",
+                "description": "Search Google Images. Returns image addresses, sizes and the pages they are on.",
+                "method": "POST",
+                "path": "/images",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "What to search for. Google operators such as site: and quotes work."
+                    },
+                    "gl": {
+                      "type": "string",
+                      "description": "Country to search from, as a two-letter code such as us or gb."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    },
+                    "location": {
+                      "type": "string",
+                      "description": "Place to search from, such as Austin, Texas, United States."
+                    },
+                    "num": {
+                      "type": "integer",
+                      "description": "How many results. More than 10 can cost more credits.",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "page": {
+                      "type": "integer",
+                      "description": "Page of results, from 1.",
+                      "minimum": 1
+                    },
+                    "tbs": {
+                      "type": "string",
+                      "description": "Only results from the past hour, day, week, month or year.",
+                      "enum": [
+                        "qdr:h",
+                        "qdr:d",
+                        "qdr:w",
+                        "qdr:m",
+                        "qdr:y"
+                      ]
+                    },
+                    "autocorrect": {
+                      "type": "boolean",
+                      "description": "Correct spelling mistakes in the query."
+                    }
+                  },
+                  "required": [
+                    "q"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "search_videos",
+                "description": "Search Google Videos. Returns titles, links, channels and lengths.",
+                "method": "POST",
+                "path": "/videos",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "What to search for. Google operators such as site: and quotes work."
+                    },
+                    "gl": {
+                      "type": "string",
+                      "description": "Country to search from, as a two-letter code such as us or gb."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    },
+                    "location": {
+                      "type": "string",
+                      "description": "Place to search from, such as Austin, Texas, United States."
+                    },
+                    "num": {
+                      "type": "integer",
+                      "description": "How many results. More than 10 can cost more credits.",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "page": {
+                      "type": "integer",
+                      "description": "Page of results, from 1.",
+                      "minimum": 1
+                    },
+                    "tbs": {
+                      "type": "string",
+                      "description": "Only results from the past hour, day, week, month or year.",
+                      "enum": [
+                        "qdr:h",
+                        "qdr:d",
+                        "qdr:w",
+                        "qdr:m",
+                        "qdr:y"
+                      ]
+                    },
+                    "autocorrect": {
+                      "type": "boolean",
+                      "description": "Correct spelling mistakes in the query."
+                    }
+                  },
+                  "required": [
+                    "q"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "search_news",
+                "description": "Search Google News. Returns headlines, sources and dates.",
+                "method": "POST",
+                "path": "/news",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "What to search for. Google operators such as site: and quotes work."
+                    },
+                    "gl": {
+                      "type": "string",
+                      "description": "Country to search from, as a two-letter code such as us or gb."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    },
+                    "location": {
+                      "type": "string",
+                      "description": "Place to search from, such as Austin, Texas, United States."
+                    },
+                    "num": {
+                      "type": "integer",
+                      "description": "How many results. More than 10 can cost more credits.",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "page": {
+                      "type": "integer",
+                      "description": "Page of results, from 1.",
+                      "minimum": 1
+                    },
+                    "tbs": {
+                      "type": "string",
+                      "description": "Only results from the past hour, day, week, month or year.",
+                      "enum": [
+                        "qdr:h",
+                        "qdr:d",
+                        "qdr:w",
+                        "qdr:m",
+                        "qdr:y"
+                      ]
+                    },
+                    "autocorrect": {
+                      "type": "boolean",
+                      "description": "Correct spelling mistakes in the query."
+                    }
+                  },
+                  "required": [
+                    "q"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "search_places",
+                "description": "Find businesses and places. Returns names, addresses, phone numbers and map positions.",
+                "method": "POST",
+                "path": "/places",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "What to search for. Google operators such as site: and quotes work."
+                    },
+                    "gl": {
+                      "type": "string",
+                      "description": "Country to search from, as a two-letter code such as us or gb."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    },
+                    "location": {
+                      "type": "string",
+                      "description": "Place to search from, such as Austin, Texas, United States."
+                    },
+                    "page": {
+                      "type": "integer",
+                      "description": "Page of results, from 1.",
+                      "minimum": 1
+                    },
+                    "autocorrect": {
+                      "type": "boolean",
+                      "description": "Correct spelling mistakes in the query."
+                    }
+                  },
+                  "required": [
+                    "q"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "search_maps",
+                "description": "Search Google Maps. Returns places with ratings, opening hours, websites and the place, cid and fid ids that get_reviews needs. Costs 3 credits.",
+                "method": "POST",
+                "path": "/maps",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "What to search for. Google operators such as site: and quotes work."
+                    },
+                    "ll": {
+                      "type": "string",
+                      "description": "Map position and zoom, such as @40.7128,-74.0060,14z. Required for page 2 and later."
+                    },
+                    "placeId": {
+                      "type": "string",
+                      "description": "Google place id, to look up one place."
+                    },
+                    "cid": {
+                      "type": "string",
+                      "description": "Google customer id, to look up one place."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    },
+                    "page": {
+                      "type": "integer",
+                      "description": "Page of results, from 1.",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_reviews",
+                "description": "Read Google reviews of one place. Give its fid, cid or placeId, from search_maps.",
+                "method": "POST",
+                "path": "/reviews",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "fid": {
+                      "type": "string",
+                      "description": "The place's fid."
+                    },
+                    "cid": {
+                      "type": "string",
+                      "description": "The place's cid."
+                    },
+                    "placeId": {
+                      "type": "string",
+                      "description": "The place's id."
+                    },
+                    "sortBy": {
+                      "type": "string",
+                      "enum": [
+                        "mostRelevant",
+                        "newest",
+                        "highestRating",
+                        "lowestRating"
+                      ],
+                      "description": "Order of the reviews."
+                    },
+                    "topicId": {
+                      "type": "string",
+                      "description": "Only reviews about this topic id."
+                    },
+                    "nextPageToken": {
+                      "type": "string",
+                      "description": "Token from the last answer, for the next page."
+                    },
+                    "gl": {
+                      "type": "string",
+                      "description": "Country to search from, as a two-letter code such as us or gb."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "search_shopping",
+                "description": "Search Google Shopping. Returns products with prices, sellers and ratings. Costs 2 credits.",
+                "method": "POST",
+                "path": "/shopping",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "What to search for. Google operators such as site: and quotes work."
+                    },
+                    "gl": {
+                      "type": "string",
+                      "description": "Country to search from, as a two-letter code such as us or gb."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    },
+                    "location": {
+                      "type": "string",
+                      "description": "Place to search from, such as Austin, Texas, United States."
+                    },
+                    "num": {
+                      "type": "integer",
+                      "description": "How many results. More than 10 can cost more credits.",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "page": {
+                      "type": "integer",
+                      "description": "Page of results, from 1.",
+                      "minimum": 1
+                    },
+                    "autocorrect": {
+                      "type": "boolean",
+                      "description": "Correct spelling mistakes in the query."
+                    }
+                  },
+                  "required": [
+                    "q"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "search_by_image",
+                "description": "Find pages and products that match an image (Google Lens). Costs 3 credits.",
+                "method": "POST",
+                "path": "/lens",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Public address of the image."
+                    },
+                    "gl": {
+                      "type": "string",
+                      "description": "Country to search from, as a two-letter code such as us or gb."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "search_scholar",
+                "description": "Search Google Scholar. Returns papers with authors, year, citations and PDF links.",
+                "method": "POST",
+                "path": "/scholar",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "What to search for. Google operators such as site: and quotes work."
+                    },
+                    "gl": {
+                      "type": "string",
+                      "description": "Country to search from, as a two-letter code such as us or gb."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    },
+                    "page": {
+                      "type": "integer",
+                      "description": "Page of results, from 1.",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "q"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "search_patents",
+                "description": "Search Google Patents. Returns patents with their numbers, owners, inventors and dates.",
+                "method": "POST",
+                "path": "/patents",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "What to search for. Google operators such as site: and quotes work."
+                    },
+                    "num": {
+                      "type": "integer",
+                      "description": "How many results. More than 10 can cost more credits.",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "page": {
+                      "type": "integer",
+                      "description": "Page of results, from 1.",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "q"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "autocomplete",
+                "description": "Get Google's search suggestions for the start of a query.",
+                "method": "POST",
+                "path": "/autocomplete",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "q": {
+                      "type": "string",
+                      "description": "The start of a search."
+                    },
+                    "gl": {
+                      "type": "string",
+                      "description": "Country to search from, as a two-letter code such as us or gb."
+                    },
+                    "hl": {
+                      "type": "string",
+                      "description": "Language of the results, such as en or es."
+                    },
+                    "location": {
+                      "type": "string",
+                      "description": "Place to search from, such as Austin, Texas, United States."
+                    }
+                  },
+                  "required": [
+                    "q"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "scrape": {
+      "type": "streamable-http",
+      "url": "https://scrape.serper.dev/",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "apiKey",
+            "key": {
+              "label": "Serper API key",
+              "header": "X-API-KEY",
+              "helpUrl": "https://serper.dev/api-key"
+            }
+          }
+        },
+        "com.sylvana": {
+          "api": {
+            "tools": [
+              {
+                "name": "scrape_webpage",
+                "description": "Read one web page. Returns its text and, if asked, Markdown. Costs 2 credits or more, by size.",
+                "method": "POST",
+                "path": "/",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Address of the page."
+                    },
+                    "includeMarkdown": {
+                      "type": "boolean",
+                      "description": "Also return the page as Markdown.",
+                      "default": true
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

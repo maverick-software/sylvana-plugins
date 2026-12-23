@@ -1,0 +1,628 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "tavily": {
+      "type": "streamable-http",
+      "url": "https://api.tavily.com/",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "apiKey",
+            "key": {
+              "label": "Tavily API key",
+              "header": "Authorization",
+              "format": "Bearer {value}",
+              "helpUrl": "https://app.tavily.com/home"
+            }
+          }
+        },
+        "com.sylvana": {
+          "api": {
+            "check": "/usage",
+            "search": {
+              "tool": "search",
+              "query": "query",
+              "results": "results",
+              "answer": "answer"
+            },
+            "tools": [
+              {
+                "name": "search",
+                "description": "Search the web. Returns pages with their relevant text, and optionally a written answer.",
+                "method": "POST",
+                "path": "/search",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "query": {
+                      "type": "string",
+                      "description": "What to search for."
+                    },
+                    "search_depth": {
+                      "type": "string",
+                      "enum": [
+                        "basic",
+                        "advanced",
+                        "fast",
+                        "ultra-fast"
+                      ],
+                      "description": "advanced finds more relevant text and costs 2 credits; the others cost 1."
+                    },
+                    "chunks_per_source": {
+                      "type": "integer",
+                      "description": "Text pieces for each page, with advanced depth.",
+                      "minimum": 1,
+                      "maximum": 3
+                    },
+                    "max_results": {
+                      "type": "integer",
+                      "description": "How many results.",
+                      "minimum": 0,
+                      "maximum": 20,
+                      "default": 8
+                    },
+                    "topic": {
+                      "type": "string",
+                      "enum": [
+                        "general",
+                        "news",
+                        "finance"
+                      ],
+                      "description": "Kind of search."
+                    },
+                    "time_range": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "week",
+                        "month",
+                        "year"
+                      ],
+                      "description": "Only pages from this period."
+                    },
+                    "start_date": {
+                      "type": "string",
+                      "description": "Only pages after this date, as YYYY-MM-DD."
+                    },
+                    "end_date": {
+                      "type": "string",
+                      "description": "Only pages before this date, as YYYY-MM-DD."
+                    },
+                    "include_answer": {
+                      "type": [
+                        "boolean",
+                        "string"
+                      ],
+                      "enum": [
+                        true,
+                        false,
+                        "basic",
+                        "advanced"
+                      ],
+                      "description": "Also write an answer from the results."
+                    },
+                    "include_raw_content": {
+                      "type": [
+                        "boolean",
+                        "string"
+                      ],
+                      "enum": [
+                        true,
+                        false,
+                        "markdown",
+                        "text"
+                      ],
+                      "description": "Also return each page's full text."
+                    },
+                    "include_images": {
+                      "type": "boolean",
+                      "description": "Also return images."
+                    },
+                    "include_image_descriptions": {
+                      "type": "boolean",
+                      "description": "Also describe the images."
+                    },
+                    "include_favicon": {
+                      "type": "boolean",
+                      "description": "Also return each site's icon address."
+                    },
+                    "include_published_date": {
+                      "type": "boolean",
+                      "description": "Also return each page's publication date."
+                    },
+                    "include_domains": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Only these domains.",
+                      "maxItems": 300
+                    },
+                    "exclude_domains": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Leave out these domains.",
+                      "maxItems": 150
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "Prefer results from this country, in lowercase English, such as united states. General topic only."
+                    },
+                    "exact_match": {
+                      "type": "boolean",
+                      "description": "Only pages that contain the quoted words exactly."
+                    },
+                    "auto_parameters": {
+                      "type": "boolean",
+                      "description": "Let Tavily choose settings from the query. Can cost 2 credits."
+                    },
+                    "include_usage": {
+                      "type": "boolean",
+                      "description": "Also return the credits this call used."
+                    },
+                    "safe_search": {
+                      "type": "boolean",
+                      "description": "Leave out adult content."
+                    }
+                  },
+                  "required": [
+                    "query"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "extract_pages",
+                "description": "Read up to 20 web pages and return their text.",
+                "method": "POST",
+                "path": "/extract",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "urls": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Addresses to read.",
+                      "maxItems": 20,
+                      "minItems": 1
+                    },
+                    "query": {
+                      "type": "string",
+                      "description": "Return the parts of each page that match this."
+                    },
+                    "chunks_per_source": {
+                      "type": "integer",
+                      "description": "Text pieces for each page, when query is given.",
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "extract_depth": {
+                      "type": "string",
+                      "enum": [
+                        "basic",
+                        "advanced"
+                      ],
+                      "description": "basic is quick and cheaper; advanced reads more of the page."
+                    },
+                    "include_images": {
+                      "type": "boolean",
+                      "description": "Also return images."
+                    },
+                    "include_favicon": {
+                      "type": "boolean",
+                      "description": "Also return each site's icon address."
+                    },
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "markdown",
+                        "text"
+                      ],
+                      "description": "Format of the page text."
+                    },
+                    "timeout": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 60,
+                      "description": "Longest wait in seconds."
+                    },
+                    "include_usage": {
+                      "type": "boolean",
+                      "description": "Also return the credits this call used."
+                    }
+                  },
+                  "required": [
+                    "urls"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "crawl_site",
+                "description": "Follow a site's links and return the text of its pages.",
+                "method": "POST",
+                "path": "/crawl",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Address to start from."
+                    },
+                    "instructions": {
+                      "type": "string",
+                      "description": "What to look for, in plain words. Costs more credits."
+                    },
+                    "max_depth": {
+                      "type": "integer",
+                      "description": "How many links deep to go.",
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "max_breadth": {
+                      "type": "integer",
+                      "description": "How many links to follow on each page.",
+                      "minimum": 1,
+                      "maximum": 500
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "description": "How many pages at most.",
+                      "minimum": 1
+                    },
+                    "select_paths": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Only paths that match these regular expressions, such as /docs/.*."
+                    },
+                    "select_domains": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Only domains that match these regular expressions."
+                    },
+                    "exclude_paths": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Skip paths that match these regular expressions."
+                    },
+                    "exclude_domains": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Skip domains that match these regular expressions."
+                    },
+                    "allow_external": {
+                      "type": "boolean",
+                      "description": "Also follow links to other sites."
+                    },
+                    "timeout": {
+                      "type": "integer",
+                      "description": "Longest wait in seconds.",
+                      "minimum": 10,
+                      "maximum": 150
+                    },
+                    "include_usage": {
+                      "type": "boolean",
+                      "description": "Also return the credits this call used."
+                    },
+                    "chunks_per_source": {
+                      "type": "integer",
+                      "description": "Text pieces for each page, when instructions are given.",
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "include_images": {
+                      "type": "boolean",
+                      "description": "Also return images."
+                    },
+                    "extract_depth": {
+                      "type": "string",
+                      "enum": [
+                        "basic",
+                        "advanced"
+                      ],
+                      "description": "basic is quick and cheaper; advanced reads more of the page."
+                    },
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "markdown",
+                        "text"
+                      ],
+                      "description": "Format of the page text."
+                    },
+                    "include_favicon": {
+                      "type": "boolean",
+                      "description": "Also return each site's icon address."
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "map_site",
+                "description": "List the pages of a site without reading them.",
+                "method": "POST",
+                "path": "/map",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "Address to start from."
+                    },
+                    "instructions": {
+                      "type": "string",
+                      "description": "What to look for, in plain words. Costs more credits."
+                    },
+                    "max_depth": {
+                      "type": "integer",
+                      "description": "How many links deep to go.",
+                      "minimum": 1,
+                      "maximum": 5
+                    },
+                    "max_breadth": {
+                      "type": "integer",
+                      "description": "How many links to follow on each page.",
+                      "minimum": 1,
+                      "maximum": 500
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "description": "How many pages at most.",
+                      "minimum": 1
+                    },
+                    "select_paths": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Only paths that match these regular expressions, such as /docs/.*."
+                    },
+                    "select_domains": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Only domains that match these regular expressions."
+                    },
+                    "exclude_paths": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Skip paths that match these regular expressions."
+                    },
+                    "exclude_domains": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Skip domains that match these regular expressions."
+                    },
+                    "allow_external": {
+                      "type": "boolean",
+                      "description": "Also follow links to other sites."
+                    },
+                    "timeout": {
+                      "type": "integer",
+                      "description": "Longest wait in seconds.",
+                      "minimum": 10,
+                      "maximum": 150
+                    },
+                    "include_usage": {
+                      "type": "boolean",
+                      "description": "Also return the credits this call used."
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "start_research",
+                "description": "Start a research task that searches many sources and writes a report. Returns a request_id at once; read the report with get_research.",
+                "method": "POST",
+                "path": "/research",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "input": {
+                      "type": "string",
+                      "description": "The question or task."
+                    },
+                    "model": {
+                      "type": "string",
+                      "enum": [
+                        "mini",
+                        "pro",
+                        "auto"
+                      ],
+                      "description": "mini for narrow questions, pro for broad ones."
+                    },
+                    "output_schema": {
+                      "type": "object",
+                      "description": "JSON Schema for a structured report, instead of text."
+                    },
+                    "citation_format": {
+                      "type": "string",
+                      "enum": [
+                        "numbered",
+                        "mla",
+                        "apa",
+                        "chicago"
+                      ],
+                      "description": "Citation style."
+                    },
+                    "include_domains": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Prefer these domains.",
+                      "maxItems": 20
+                    },
+                    "exclude_domains": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Leave out these domains.",
+                      "maxItems": 20
+                    },
+                    "output_length": {
+                      "type": "string",
+                      "enum": [
+                        "short",
+                        "standard",
+                        "long"
+                      ],
+                      "description": "Length of the report."
+                    }
+                  },
+                  "required": [
+                    "input"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_research",
+                "description": "Read a research task: its status (pending, in_progress, completed or failed), and the report with its sources once completed.",
+                "method": "GET",
+                "path": "/research/{request_id}",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "description": "The id from start_research."
+                    },
+                    "include_usage": {
+                      "type": "boolean",
+                      "description": "Also return the credits this call used."
+                    }
+                  },
+                  "required": [
+                    "request_id"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "get_usage",
+                "description": "Show the credits used and the limits of this key and account.",
+                "method": "GET",
+                "path": "/usage",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "list_logs",
+                "description": "List past Tavily requests of this account. Paid plans only.",
+                "method": "POST",
+                "path": "/logs",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "limit": {
+                      "type": "integer",
+                      "description": "How many.",
+                      "minimum": 1,
+                      "maximum": 10000
+                    },
+                    "start_date": {
+                      "type": "string",
+                      "description": "From this date, as YYYY-MM-DD."
+                    },
+                    "end_date": {
+                      "type": "string",
+                      "description": "Up to this date, as YYYY-MM-DD."
+                    },
+                    "endpoints": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Only these endpoints, such as search or extract."
+                    },
+                    "project_id": {
+                      "type": "string",
+                      "description": "Only this project."
+                    },
+                    "filter_by_api_key": {
+                      "type": "boolean",
+                      "description": "Only requests made with this key."
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "rate_results",
+                "description": "Tell Tavily how useful a search was. Give its request_id or session_id.",
+                "method": "POST",
+                "path": "/feedback",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "description": "The search's request id."
+                    },
+                    "session_id": {
+                      "type": "string",
+                      "description": "The session's id."
+                    },
+                    "agent_score": {
+                      "type": "number",
+                      "description": "The agent's score."
+                    },
+                    "human_score": {
+                      "type": "number",
+                      "description": "The person's score."
+                    },
+                    "comment": {
+                      "type": "string",
+                      "description": "What was good or bad."
+                    },
+                    "used_urls": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Addresses that were useful."
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
