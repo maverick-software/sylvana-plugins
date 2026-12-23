@@ -13,5 +13,6 @@
   "scripts": false
  },
  "license": "MIT",
- "reviewed": "2026-12-15"
+ "reviewed": "2026-12-15",
+ "minAppVersion": "0.46.106"
 }
