@@ -44,6 +44,7 @@ through an old copy.
   `access.servers` names every one of them.
 - `composio-connect` must stay exactly the package compiled into Sylvana, or it can't be installed.
 - Scripts must be declared with `access.scripts: true`. Hooks are not supported.
+- Every tool does one job, so an administrator can turn it off or set it to Require Approval by itself (see below).
 - A plugin that needs a newer Sylvana says so with `minAppVersion` in `listing.json` (for example `"0.46.106"`).
 - Names starting with `sylvana-`, `mcp-` or `skill-`, and built-in plugin names, are reserved.
 
@@ -53,6 +54,17 @@ through an old copy.
   doubt, sign with standby by hand and remove `current` from the app in its next release.
 - Anyone who can act as the maintainer on GitHub can approve a publish, so protect that account with a passkey.
 - Never paste a private key into an issue, chat, log or this repository.
+
+## Every tool can be turned off or made to ask (Sylvana 0.46.106+)
+
+On a plugin's page, a workspace administrator can turn off any tool, or keep it on and choose **Allow Full Access** or
+**Require Approval**. Deleting tools start on Require Approval, the rest on Allow Full Access. Each skill has a switch too. These settings apply only to the desktop app where they are set. Sylvana does this for every plugin, so nothing goes in the package or
+in `listing.json`. Before publishing, check that:
+
+- No tool does several jobs (one that takes an `action`, or an `execute` tool). One switch would cover them all.
+- Server and tool names are the same as in the last version. Settings are saved by name, so a renamed tool starts on
+  again, with full access. If a rename can't be avoided, say so in the plugin's README.
+- Descriptions say in the first sentence what can't be undone.
 
 ## Plugins with their own API tools (Sylvana 0.46.104+)
 
