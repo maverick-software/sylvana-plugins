@@ -19,7 +19,7 @@ const fail = (where, message) => errors.push(`${where}: ${message}`);
 const read = file => fs.readFileSync(path.join(root, file));
 const json = file => JSON.parse(read(file).toString('utf8'));
 const NAME = /^[a-z0-9](?:[a-z0-9.-]{0,62}[a-z0-9])?$/;
-const RESERVED = /^(sylvana-|mcp-|skill-|composio$|image-generation$|serper-search$|tavily-search$|chrome-devtools$)/;
+const RESERVED = /^(sylvana-|mcp-|skill-|composio$|image-generation$|chrome-devtools$)/;
 const SCRIPT = /\.(ps1|psm1|bat|cmd|exe|dll|sh|bash|py|js|mjs|cjs|vbs|msi)$/i;
 const ALLOWED = ['raw.githubusercontent.com', 'github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com'];
 const https = (url, hosts) => { try { const u = new URL(url); return u.protocol === 'https:' && !u.username && !u.port && (!hosts || hosts.includes(u.hostname)); } catch { return false; } };
@@ -49,8 +49,14 @@ function apiTools(where, id, s, servers) {
   const auth = s.extensions?.['com.openai']?.auth?.type, listed = servers.find(x => x.host === new URL(s.url).hostname);
   if (!AUTH[auth]) fail(where, `server ${id}: API tools need auth type none or apiKey`);
   else if (listed && listed.auth !== AUTH[auth]) fail(where, `server ${id}: access.servers auth for ${listed.host} must be ${AUTH[auth]}`);
-  if (Object.keys(api).some(k => !['check', 'tools'].includes(k))) fail(where, `server ${id}: com.sylvana.api may only have check and tools`);
+  if (Object.keys(api).some(k => !['check', 'search', 'tools'].includes(k))) fail(where, `server ${id}: com.sylvana.api may only have check, search and tools`);
   const tools = Array.isArray(api.tools) ? api.tools : [];
+  // Which tool answers an agent's web_search (0.46.106+), its query argument and the fields of its reply.
+  if (api.search !== undefined) {
+    const q = api.search, tool = tools.find(t => t?.name === q?.tool), {properties = {}, required = []} = tool?.inputSchema ?? {};
+    if (!tool || !['GET', 'POST'].includes(tool.method) || !q.query || properties[q.query]?.type !== 'string' || required.some(r => r !== q.query) || !q.results
+      || Object.keys(q).some(k => !['tool', 'query', 'results', 'answer'].includes(k))) fail(where, `server ${id}: search must name a GET or POST tool, its only required argument, and the results field`);
+  }
   if (!tools.length || tools.length > 200) fail(where, `server ${id}: com.sylvana.api.tools must list 1 to 200 tools`);
   const names = new Set(), path = p => typeof p === 'string' && p.startsWith('/') && !/:\/\/|\.\.|[?#\s\\]/.test(p);
   if (api.check !== undefined && (!path(api.check) || api.check.includes('{'))) fail(where, `server ${id}: check must be a plain path`);
@@ -68,6 +74,7 @@ function apiTools(where, id, s, servers) {
 function servers(where, mcp, l) {
   const listed = l.access?.servers ?? [], hosts = listed.map(s => s.host), tools = [];
   for (const [id, s] of Object.entries(mcp?.mcpServers ?? {})) {
+    for (const h of s.extensions?.['com.openai']?.auth?.secretPath?.hosts ?? []) if (!hosts.includes(h)) fail(where, `server ${id}: secretPath host ${h} is not in access.servers`);
     if (!https(s.url ?? '')) fail(where, `server ${id} must use https`);
     else if (!hosts.includes(new URL(s.url).hostname)) fail(where, `server ${id} host ${new URL(s.url).hostname} is not in access.servers`);
     else {

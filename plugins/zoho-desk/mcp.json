@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "desk": {
+      "type": "streamable-http",
+      "url": "https://zohomcp.com/mcp/message",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "secretPath": {
+              "label": "Server URL",
+              "helpUrl": "https://mcp.zoho.com",
+              "hosts": [
+                "zohomcp.com",
+                "zohomcp.eu",
+                "zohomcp.in",
+                "zohomcp.com.au",
+                "zohomcp.ca",
+                "zohomcp.sa",
+                "zohomcp.jp",
+                "zohomcp.ae",
+                "zohomcp.uk"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

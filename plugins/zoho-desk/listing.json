@@ -1,0 +1,80 @@
+{
+  "title": "Zoho Desk",
+  "summary": "Read, answer and update Zoho Desk tickets.",
+  "description": "Tickets, contacts, comments and replies through Zoho's official MCP service. Create a server at mcp.zoho.com, choose its Zoho Desk tools there, paste its address on the plugin's page, and sign in once. The tools you choose on that server are the ones agents get.",
+  "publisher": {
+    "name": "Sylvana",
+    "verified": true
+  },
+  "categories": [
+    "Support"
+  ],
+  "tags": [
+    "tickets",
+    "help desk",
+    "customer service",
+    "zoho"
+  ],
+  "access": {
+    "servers": [
+      {
+        "host": "zohomcp.com",
+        "operator": "Zoho",
+        "auth": "oauth"
+      },
+      {
+        "host": "zohomcp.eu",
+        "operator": "Zoho",
+        "auth": "oauth"
+      },
+      {
+        "host": "zohomcp.in",
+        "operator": "Zoho",
+        "auth": "oauth"
+      },
+      {
+        "host": "zohomcp.com.au",
+        "operator": "Zoho",
+        "auth": "oauth"
+      },
+      {
+        "host": "zohomcp.ca",
+        "operator": "Zoho",
+        "auth": "oauth"
+      },
+      {
+        "host": "zohomcp.sa",
+        "operator": "Zoho",
+        "auth": "oauth"
+      },
+      {
+        "host": "zohomcp.jp",
+        "operator": "Zoho",
+        "auth": "oauth"
+      },
+      {
+        "host": "zohomcp.ae",
+        "operator": "Zoho",
+        "auth": "oauth"
+      },
+      {
+        "host": "zohomcp.uk",
+        "operator": "Zoho",
+        "auth": "oauth"
+      }
+    ],
+    "reads": [
+      "Tickets, contacts and other Desk data your Zoho server and account allow"
+    ],
+    "writes": [
+      "Replies to customers and changes tickets, when your Zoho server includes those tools"
+    ],
+    "zdr": {
+      "status": "not-eligible"
+    },
+    "scripts": false
+  },
+  "license": "MIT",
+  "reviewed": "2026-12-23",
+  "minAppVersion": "0.46.106"
+}

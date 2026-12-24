@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "composio-connect",
+  "version": "1.0.0",
+  "description": "Connect your Composio account through browser sign-in and give selected agents access to its connected apps.",
+  "author": {
+    "name": "Sylvana"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Serper Search",
+  "summary": "Google search for agents: web, news, places, shopping, papers and patents.",
+  "description": "Google results through Serper. Agents search the web, news, images, videos, places, maps, reviews, shopping, Google Scholar and patents, and read a web page. Install it, paste your Serper API key once, and choose which agents have it. Their built-in web search uses it too.",
+  "publisher": {
+    "name": "Sylvana",
+    "verified": true
+  },
+  "categories": [
+    "Search and research"
+  ],
+  "tags": [
+    "search",
+    "google",
+    "news",
+    "maps",
+    "research"
+  ],
+  "access": {
+    "servers": [
+      {
+        "host": "google.serper.dev",
+        "operator": "Serper",
+        "auth": "api-key"
+      },
+      {
+        "host": "scrape.serper.dev",
+        "operator": "Serper",
+        "auth": "api-key"
+      }
+    ],
+    "reads": [
+      "Public Google results and public web pages"
+    ],
+    "writes": [
+      "Nothing. Each search uses credits of your Serper account"
+    ],
+    "zdr": {
+      "status": "not-eligible"
+    },
+    "scripts": false
+  },
+  "license": "MIT",
+  "reviewed": "2026-12-23",
+  "minAppVersion": "0.46.106"
+}

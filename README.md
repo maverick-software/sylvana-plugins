@@ -40,6 +40,9 @@ through an old copy.
 - Every MCP server uses HTTPS, and every server host appears in `access.servers` with its sign-in type.
 - `access.zdr.status` is `not-eligible` unless the operator's terms confirm zero data retention; then
   link them in `access.zdr.evidence`. ZDR workspaces only see `eligible` plugins.
+- When each account has its own server address (Zoho Desk), `secretPath.hosts` lists the service's domains (0.46.106+), and
+  `access.servers` names every one of them.
+- `composio-connect` must stay exactly the package compiled into Sylvana, or it can't be installed.
 - Scripts must be declared with `access.scripts: true`. Hooks are not supported.
 - A plugin that needs a newer Sylvana says so with `minAppVersion` in `listing.json` (for example `"0.46.106"`).
 - Names starting with `sylvana-`, `mcp-` or `skill-`, and built-in plugin names, are reserved.
@@ -60,6 +63,8 @@ you give that host in `access.servers`) and writes `access.apiTools` into the in
 
 - Name a deleting tool plainly (`delete_...`, `purge_...`): the name is what makes Sylvana ask before it runs.
 - Name a sending tool `send_...`, so the agent's Sending setting applies to it.
+- A plugin that can answer an agent's web search names the tool in `search`, beside `tools` (0.46.106+):
+  `{"tool": "search", "query": "q", "results": "organic", "answer": "answerBox"}`. See `serper-search` and `tavily-search`.
 - To change a tool, raise `version` in `plugin.json` and publish. "Always allow" ends for a tool that changed.
 
 ## Real tool calls (listing.probe)

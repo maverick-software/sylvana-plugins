@@ -1,0 +1,41 @@
+{
+  "title": "Composio",
+  "summary": "Connect Gmail, Slack, Google Ads and over a thousand other apps.",
+  "description": "One Composio account connects your agents to the apps in Composio's catalog. Install it, sign in to Composio, connect an app, and choose which agents have it. Uninstalling signs the account out and removes its apps from Sylvana.",
+  "publisher": {
+    "name": "Sylvana",
+    "verified": true
+  },
+  "categories": [
+    "Apps"
+  ],
+  "tags": [
+    "gmail",
+    "slack",
+    "google",
+    "crm",
+    "apps"
+  ],
+  "access": {
+    "servers": [
+      {
+        "host": "connect.composio.dev",
+        "operator": "Composio",
+        "auth": "oauth"
+      }
+    ],
+    "reads": [
+      "Data in the apps you connect, as far as you allow it when connecting"
+    ],
+    "writes": [
+      "Sends, changes and deletes in the apps you connect, for the agents you choose"
+    ],
+    "zdr": {
+      "status": "not-eligible"
+    },
+    "scripts": false
+  },
+  "license": "MIT",
+  "reviewed": "2026-12-23",
+  "minAppVersion": "0.46.106"
+}

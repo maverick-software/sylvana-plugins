@@ -1,0 +1,42 @@
+{
+  "title": "Tavily Search",
+  "summary": "Search the web, read pages, crawl sites and get researched reports.",
+  "description": "Web search built for agents. Agents search, read up to 20 pages at once, crawl and map sites, and ask for written research reports with sources. Install it, paste your Tavily API key once, and choose which agents have it. Their built-in web search uses it too.",
+  "publisher": {
+    "name": "Sylvana",
+    "verified": true
+  },
+  "categories": [
+    "Search and research"
+  ],
+  "tags": [
+    "search",
+    "research",
+    "crawl",
+    "extract",
+    "news"
+  ],
+  "access": {
+    "servers": [
+      {
+        "host": "api.tavily.com",
+        "operator": "Tavily",
+        "auth": "api-key"
+      }
+    ],
+    "reads": [
+      "Public web pages",
+      "Usage, limits and past requests of your Tavily account"
+    ],
+    "writes": [
+      "Sends ratings of search results to Tavily. Each call uses credits of your Tavily account"
+    ],
+    "zdr": {
+      "status": "not-eligible"
+    },
+    "scripts": false
+  },
+  "license": "MIT",
+  "reviewed": "2026-12-23",
+  "minAppVersion": "0.46.106"
+}
