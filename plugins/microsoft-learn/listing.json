@@ -12,6 +12,8 @@
   "zdr": {"status": "not-eligible"},
   "scripts": false
  },
+ "probe": {"server": "docs", "tool": "microsoft_docs_search", "arguments": {"query": "Azure Functions overview"}, "expect": "Azure Functions"},
+ "minAppVersion": "0.46.106",
  "license": "MIT",
  "reviewed": "2026-12-15"
 }

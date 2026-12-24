@@ -1,6 +1,8 @@
 // Validates every listing and builds catalog/index.json and catalog/packages/*.zip.
 //   node scripts/build-index.mjs           build (serial goes up only when something changed)
 //   node scripts/build-index.mjs --check   validate and confirm the committed index and packages are current (CI)
+//   node scripts/build-index.mjs --validate  validate listings and packages only; the index may be behind (CI on pull
+//                                         requests and main: the Publish catalog workflow rebuilds and signs it)
 //   add --download to also fetch external release assets and check their size and SHA-256
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,7 +13,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'catalog.config.json'), 'utf8'));
 const RAW = config.rawBase;          // https://raw.githubusercontent.com/<owner>/<repo>/main/
 const TREE = config.treeBase;        // https://github.com/<owner>/<repo>/tree/main/
-const check = process.argv.includes('--check'), download = process.argv.includes('--download');
+const check = process.argv.includes('--check'), validateOnly = process.argv.includes('--validate'), download = process.argv.includes('--download');
 const errors = [];
 const fail = (where, message) => errors.push(`${where}: ${message}`);
 const read = file => fs.readFileSync(path.join(root, file));
@@ -31,6 +33,8 @@ function listing(where, l) {
   const a = l.access ?? {};
   if (!Array.isArray(a.servers) || !a.servers.length) fail(where, 'access.servers must name every server host');
   for (const s of a.servers ?? []) if (!s.host || !['none', 'oauth', 'api-key'].includes(s.auth)) fail(where, `server ${s.host ?? '?'} needs host and auth (none, oauth or api-key)`);
+  if (l.minAppVersion !== undefined && !/^\d+\.\d+\.\d+$/.test(l.minAppVersion)) fail(where, 'minAppVersion must look like 0.46.106');
+  if (l.probe !== undefined && (typeof l.probe?.server !== 'string' || typeof l.probe?.tool !== 'string' || typeof l.probe?.expect !== 'string' || !l.probe.expect)) fail(where, 'probe needs server, tool and expect (see scripts/probe.mjs)');
   if (!['eligible', 'not-eligible'].includes(a.zdr?.status)) fail(where, 'access.zdr.status must be eligible or not-eligible');
   if (a.zdr?.status === 'eligible' && !https(a.zdr.evidence ?? '')) fail(where, 'a ZDR-safe listing needs an https evidence link');
 }
@@ -148,7 +152,9 @@ const changed = JSON.stringify({plugins: previous.plugins, revoked: previous.rev
 const index = {schema: 1, serial: changed ? (previous.serial ?? 0) + 1 : previous.serial, issued: changed ? new Date().toISOString() : previous.issued, ...body};
 const text = JSON.stringify(index, null, 1) + '\n';
 
-if (check) {
+if (validateOnly) {
+  console.log(`Listings and packages valid: ${entries.length} plugins${changed ? '; the index will be rebuilt and signed by Publish catalog' : ''}.`);
+} else if (check) {
   const stale = [];
   if (changed) stale.push('catalog/index.json');
   for (const [file, bytes] of Object.entries(packages)) if (!fs.existsSync(path.join(root, file)) || !read(file).equals(bytes)) stale.push(file);
