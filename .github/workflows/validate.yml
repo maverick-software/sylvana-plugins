@@ -15,8 +15,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Listings, packages and index are valid and current
-        run: node scripts/build-index.mjs --check --download
+      - name: Listings and packages are valid (Publish catalog rebuilds and signs the index after approval)
+        run: node scripts/build-index.mjs --validate --download
       - name: Signature matches the index
         if: hashFiles('catalog/index.json.sig') != ''
         run: node scripts/keys.mjs verify
+      - name: Probe tests (stand-in server that requires Mcp-Name)
+        run: node --test scripts/probe.test.mjs
+      - name: Real tool calls on no-sign-in servers (listing.probe)
+        run: node scripts/probe.mjs
