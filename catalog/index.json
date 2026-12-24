@@ -1,8 +1,119 @@
 {
  "schema": 1,
- "serial": 1,
- "issued": "2026-12-15T00:55:33.764Z",
+ "serial": 2,
+ "issued": "2026-12-24T06:28:49.244Z",
  "plugins": [
+  {
+   "name": "cloudways",
+   "version": "1.0.3",
+   "title": "Cloudways",
+   "summary": "Manage Cloudways servers, applications, backups and deployments.",
+   "description": "Servers, applications, domains, caches, backups, monitoring and deployments through Cloudways' official MCP server. Connect with a Cloudways Personal Access Token (profile menu > API Integration). The token's own permission level (read, limited or full) decides what agents can do.",
+   "publisher": {
+    "name": "Sylvana",
+    "verified": true
+   },
+   "categories": [
+    "Developer tools"
+   ],
+   "tags": [
+    "hosting",
+    "wordpress",
+    "servers",
+    "deployments",
+    "backups"
+   ],
+   "access": {
+    "servers": [
+     {
+      "host": "mcp.cloudways.com",
+      "operator": "Cloudways",
+      "auth": "api-key"
+     }
+    ],
+    "reads": [
+     "Servers, applications, domains, backups and monitoring data the token can see"
+    ],
+    "writes": [
+     "Creates, changes, restarts and deletes servers and applications when the token has full access"
+    ],
+    "zdr": {
+     "status": "not-eligible"
+    },
+    "scripts": false
+   },
+   "license": "MIT",
+   "reviewed": "2026-12-23",
+   "logo": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/plugins/cloudways/logo.png",
+    "sha256": "ac2452152d1c77af7c2c521537832fb3abb5f747cba77c364bdbb015b6909dbd"
+   },
+   "source": {
+    "kind": "folder",
+    "url": "https://github.com/maverick-software/sylvana-plugins/tree/main/plugins/cloudways"
+   },
+   "download": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/catalog/packages/cloudways-1.0.3.zip",
+    "size": 2216,
+    "sha256": "87f955cbe4e470d8b4bf7f9f5ef8cad67ac57a51f5a3d0164df7f42cb5fbae30"
+   }
+  },
+  {
+   "name": "composio-connect",
+   "version": "1.0.0",
+   "title": "Composio",
+   "summary": "Connect Gmail, Slack, Google Ads and over a thousand other apps.",
+   "description": "One Composio account connects your agents to the apps in Composio's catalog. Install it, sign in to Composio, connect an app, and choose which agents have it. Uninstalling signs the account out and removes its apps from Sylvana.",
+   "publisher": {
+    "name": "Sylvana",
+    "verified": true
+   },
+   "categories": [
+    "Apps"
+   ],
+   "tags": [
+    "gmail",
+    "slack",
+    "google",
+    "crm",
+    "apps"
+   ],
+   "access": {
+    "servers": [
+     {
+      "host": "connect.composio.dev",
+      "operator": "Composio",
+      "auth": "oauth"
+     }
+    ],
+    "reads": [
+     "Data in the apps you connect, as far as you allow it when connecting"
+    ],
+    "writes": [
+     "Sends, changes and deletes in the apps you connect, for the agents you choose"
+    ],
+    "zdr": {
+     "status": "not-eligible"
+    },
+    "scripts": false
+   },
+   "license": "MIT",
+   "reviewed": "2026-12-23",
+   "minAppVersion": "0.46.106",
+   "logo": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/plugins/composio-connect/logo.png",
+    "sha256": "d55f431b2c4ff6d4a93900776d28933aed305e6074b2bed083df5ebdc0c98680"
+   },
+   "source": {
+    "kind": "folder",
+    "url": "https://github.com/maverick-software/sylvana-plugins/tree/main/plugins/composio-connect"
+   },
+   "download": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/catalog/packages/composio-connect-1.0.0.zip",
+    "size": 623,
+    "sha256": "d31ebfbf7a4780ad16167674ab5b6051b3e54f688c5a1f575b2dc164e5253a71"
+   }
+  },
   {
    "name": "microsoft-learn",
    "version": "1.0.0",
@@ -41,6 +152,7 @@
    },
    "license": "MIT",
    "reviewed": "2026-12-15",
+   "minAppVersion": "0.46.106",
    "source": {
     "kind": "folder",
     "url": "https://github.com/maverick-software/sylvana-plugins/tree/main/plugins/microsoft-learn"
@@ -49,6 +161,749 @@
     "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/catalog/packages/microsoft-learn-1.0.0.zip",
     "size": 483,
     "sha256": "26b426d3e76944c611a28a4b790d132a9c5dc5dd64921b7e1b5eb50703ec0352"
+   }
+  },
+  {
+   "name": "robotomail",
+   "version": "1.3.2",
+   "title": "Robotomail",
+   "summary": "Give agents their own mailboxes to read, send and organize email.",
+   "description": "Mailboxes, messages, threads, attachments, domains, webhooks and account tools from Robotomail. Sign in with your Robotomail account, add an API key, or both: signing in gives reading and sending, and the key adds the tools that manage mailboxes, domains, webhooks and the account.",
+   "publisher": {
+    "name": "Sylvana",
+    "verified": true
+   },
+   "categories": [
+    "Email and messaging"
+   ],
+   "tags": [
+    "email",
+    "mailbox",
+    "inbox",
+    "domains",
+    "webhooks"
+   ],
+   "access": {
+    "servers": [
+     {
+      "host": "api.robotomail.com",
+      "operator": "Robotomail",
+      "auth": "api-key"
+     },
+     {
+      "host": "robotomail.com",
+      "operator": "Robotomail",
+      "auth": "oauth"
+     }
+    ],
+    "reads": [
+     "Mailboxes, messages, threads and attachments",
+     "Domains, webhooks, suppressions, API keys and account details"
+    ],
+    "writes": [
+     "Sends email",
+     "Creates, changes and deletes mailboxes, domains, webhooks, suppressions and API keys",
+     "Can start a plan upgrade or delete the account"
+    ],
+    "zdr": {
+     "status": "not-eligible"
+    },
+    "scripts": false,
+    "apiTools": [
+     {
+      "server": "api",
+      "name": "list_mailboxes",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "get_mailbox",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "create_mailbox",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "update_mailbox",
+      "method": "PATCH",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "delete_mailbox",
+      "method": "DELETE",
+      "deletes": true,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "list_messages",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "get_message",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "send_email",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "list_threads",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "get_thread",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "upload_attachment",
+      "method": "POST",
+      "deletes": false,
+      "uploads": true
+     },
+     {
+      "server": "api",
+      "name": "get_attachment",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "delete_attachment",
+      "method": "DELETE",
+      "deletes": true,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "wait_for_events",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "list_domains",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "get_domain",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "create_domain",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "verify_domain",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "delete_domain",
+      "method": "DELETE",
+      "deletes": true,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "list_webhooks",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "get_webhook",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "create_webhook",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "update_webhook",
+      "method": "PATCH",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "delete_webhook",
+      "method": "DELETE",
+      "deletes": true,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "list_webhook_deliveries",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "list_suppressions",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "create_suppression",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "delete_suppression",
+      "method": "DELETE",
+      "deletes": true,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "get_account",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "start_plan_upgrade",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "contact_support",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "send_welcome_email",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "list_api_keys",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "create_api_key",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "delete_api_key",
+      "method": "DELETE",
+      "deletes": true,
+      "uploads": false
+     },
+     {
+      "server": "api",
+      "name": "delete_account",
+      "method": "DELETE",
+      "deletes": true,
+      "uploads": false
+     }
+    ]
+   },
+   "license": "MIT",
+   "reviewed": "2026-12-23",
+   "logo": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/plugins/robotomail/logo.png",
+    "sha256": "2a78486a1f0aca9e18dd041e548de97f1d1ea10bd4adb37cafd0fbbf200c29a9"
+   },
+   "source": {
+    "kind": "folder",
+    "url": "https://github.com/maverick-software/sylvana-plugins/tree/main/plugins/robotomail"
+   },
+   "download": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/catalog/packages/robotomail-1.3.2.zip",
+    "size": 12556,
+    "sha256": "92a0f2d5636155e102ecc9fa9c4403e491e65607022677d09b6cec7520ced539"
+   }
+  },
+  {
+   "name": "serper-search",
+   "version": "1.1.0",
+   "title": "Serper Search",
+   "summary": "Google search for agents: web, news, places, shopping, papers and patents.",
+   "description": "Google results through Serper. Agents search the web, news, images, videos, places, maps, reviews, shopping, Google Scholar and patents, and read a web page. Install it, paste your Serper API key once, and choose which agents have it. Their built-in web search uses it too.",
+   "publisher": {
+    "name": "Sylvana",
+    "verified": true
+   },
+   "categories": [
+    "Search and research"
+   ],
+   "tags": [
+    "search",
+    "google",
+    "news",
+    "maps",
+    "research"
+   ],
+   "access": {
+    "servers": [
+     {
+      "host": "google.serper.dev",
+      "operator": "Serper",
+      "auth": "api-key"
+     },
+     {
+      "host": "scrape.serper.dev",
+      "operator": "Serper",
+      "auth": "api-key"
+     }
+    ],
+    "reads": [
+     "Public Google results and public web pages"
+    ],
+    "writes": [
+     "Nothing. Each search uses credits of your Serper account"
+    ],
+    "zdr": {
+     "status": "not-eligible"
+    },
+    "scripts": false,
+    "apiTools": [
+     {
+      "server": "serper",
+      "name": "search",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "search_images",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "search_videos",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "search_news",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "search_places",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "search_maps",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "get_reviews",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "search_shopping",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "search_by_image",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "search_scholar",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "search_patents",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "serper",
+      "name": "autocomplete",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "scrape",
+      "name": "scrape_webpage",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     }
+    ]
+   },
+   "license": "MIT",
+   "reviewed": "2026-12-23",
+   "minAppVersion": "0.46.106",
+   "logo": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/plugins/serper-search/logo.png",
+    "sha256": "d71ab7c8f6b36e1c61dc35e4e244cbacc885fed21928ec477fae983a00572fbf"
+   },
+   "source": {
+    "kind": "folder",
+    "url": "https://github.com/maverick-software/sylvana-plugins/tree/main/plugins/serper-search"
+   },
+   "download": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/catalog/packages/serper-search-1.1.0.zip",
+    "size": 8424,
+    "sha256": "92146250027b0706663e6ff925c4ee36cf6446e07d913a38e16c6e0417586232"
+   }
+  },
+  {
+   "name": "tavily-search",
+   "version": "1.1.0",
+   "title": "Tavily Search",
+   "summary": "Search the web, read pages, crawl sites and get researched reports.",
+   "description": "Web search built for agents. Agents search, read up to 20 pages at once, crawl and map sites, and ask for written research reports with sources. Install it, paste your Tavily API key once, and choose which agents have it. Their built-in web search uses it too.",
+   "publisher": {
+    "name": "Sylvana",
+    "verified": true
+   },
+   "categories": [
+    "Search and research"
+   ],
+   "tags": [
+    "search",
+    "research",
+    "crawl",
+    "extract",
+    "news"
+   ],
+   "access": {
+    "servers": [
+     {
+      "host": "api.tavily.com",
+      "operator": "Tavily",
+      "auth": "api-key"
+     }
+    ],
+    "reads": [
+     "Public web pages",
+     "Usage, limits and past requests of your Tavily account"
+    ],
+    "writes": [
+     "Sends ratings of search results to Tavily. Each call uses credits of your Tavily account"
+    ],
+    "zdr": {
+     "status": "not-eligible"
+    },
+    "scripts": false,
+    "apiTools": [
+     {
+      "server": "tavily",
+      "name": "search",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "tavily",
+      "name": "extract_pages",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "tavily",
+      "name": "crawl_site",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "tavily",
+      "name": "map_site",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "tavily",
+      "name": "start_research",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "tavily",
+      "name": "get_research",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "tavily",
+      "name": "get_usage",
+      "method": "GET",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "tavily",
+      "name": "list_logs",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     },
+     {
+      "server": "tavily",
+      "name": "rate_results",
+      "method": "POST",
+      "deletes": false,
+      "uploads": false
+     }
+    ]
+   },
+   "license": "MIT",
+   "reviewed": "2026-12-23",
+   "minAppVersion": "0.46.106",
+   "logo": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/plugins/tavily-search/logo.png",
+    "sha256": "8bbf36000cb7323cc9414fa70dfb9ebd2e7b17293ad77da17795dae37e8b84fa"
+   },
+   "source": {
+    "kind": "folder",
+    "url": "https://github.com/maverick-software/sylvana-plugins/tree/main/plugins/tavily-search"
+   },
+   "download": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/catalog/packages/tavily-search-1.1.0.zip",
+    "size": 6029,
+    "sha256": "74ab3c3c00de80961a1e8279c744c05f160bf8d7e860b5010dd54fc335cba9f3"
+   }
+  },
+  {
+   "name": "vercel",
+   "version": "1.0.1",
+   "title": "Vercel",
+   "summary": "Projects, deployments, domains and logs from your Vercel teams.",
+   "description": "Projects, deployments, environment variables, domains, firewall, storage, build and runtime logs, and documentation through Vercel's official MCP server. Sign in with your Vercel account and choose the teams agents may use.",
+   "publisher": {
+    "name": "Sylvana",
+    "verified": true
+   },
+   "categories": [
+    "Developer tools"
+   ],
+   "tags": [
+    "hosting",
+    "deployments",
+    "domains",
+    "logs",
+    "next.js"
+   ],
+   "access": {
+    "servers": [
+     {
+      "host": "mcp.vercel.com",
+      "operator": "Vercel",
+      "auth": "oauth"
+     }
+    ],
+    "reads": [
+     "Projects, deployments, logs, domains and settings of the teams you allow"
+    ],
+    "writes": [
+     "Deploys, changes and deletes projects, domains, environment variables and storage your account can manage"
+    ],
+    "zdr": {
+     "status": "not-eligible"
+    },
+    "scripts": false
+   },
+   "license": "MIT",
+   "reviewed": "2026-12-23",
+   "logo": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/plugins/vercel/logo.png",
+    "sha256": "db62cf2c462f10fa463ca0f3f574ea2ecff54f089d70c36297c7ef21327b9f7f"
+   },
+   "source": {
+    "kind": "folder",
+    "url": "https://github.com/maverick-software/sylvana-plugins/tree/main/plugins/vercel"
+   },
+   "download": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/catalog/packages/vercel-1.0.1.zip",
+    "size": 726,
+    "sha256": "a30fecaf153184476f5fb56acb711180bc7f0a2ef05572519e7b72a42296824c"
+   }
+  },
+  {
+   "name": "zoho-desk",
+   "version": "1.2.0",
+   "title": "Zoho Desk",
+   "summary": "Read, answer and update Zoho Desk tickets.",
+   "description": "Tickets, contacts, comments and replies through Zoho's official MCP service. Create a server at mcp.zoho.com, choose its Zoho Desk tools there, paste its address on the plugin's page, and sign in once. The tools you choose on that server are the ones agents get.",
+   "publisher": {
+    "name": "Sylvana",
+    "verified": true
+   },
+   "categories": [
+    "Support"
+   ],
+   "tags": [
+    "tickets",
+    "help desk",
+    "customer service",
+    "zoho"
+   ],
+   "access": {
+    "servers": [
+     {
+      "host": "zohomcp.com",
+      "operator": "Zoho",
+      "auth": "oauth"
+     },
+     {
+      "host": "zohomcp.eu",
+      "operator": "Zoho",
+      "auth": "oauth"
+     },
+     {
+      "host": "zohomcp.in",
+      "operator": "Zoho",
+      "auth": "oauth"
+     },
+     {
+      "host": "zohomcp.com.au",
+      "operator": "Zoho",
+      "auth": "oauth"
+     },
+     {
+      "host": "zohomcp.ca",
+      "operator": "Zoho",
+      "auth": "oauth"
+     },
+     {
+      "host": "zohomcp.sa",
+      "operator": "Zoho",
+      "auth": "oauth"
+     },
+     {
+      "host": "zohomcp.jp",
+      "operator": "Zoho",
+      "auth": "oauth"
+     },
+     {
+      "host": "zohomcp.ae",
+      "operator": "Zoho",
+      "auth": "oauth"
+     },
+     {
+      "host": "zohomcp.uk",
+      "operator": "Zoho",
+      "auth": "oauth"
+     }
+    ],
+    "reads": [
+     "Tickets, contacts and other Desk data your Zoho server and account allow"
+    ],
+    "writes": [
+     "Replies to customers and changes tickets, when your Zoho server includes those tools"
+    ],
+    "zdr": {
+     "status": "not-eligible"
+    },
+    "scripts": false
+   },
+   "license": "MIT",
+   "reviewed": "2026-12-23",
+   "minAppVersion": "0.46.106",
+   "logo": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/plugins/zoho-desk/logo.png",
+    "sha256": "baea7a5f204c977bdc372562a99f40fe3f1ea6d005f9b24e0a28ed43dfafe09f"
+   },
+   "source": {
+    "kind": "folder",
+    "url": "https://github.com/maverick-software/sylvana-plugins/tree/main/plugins/zoho-desk"
+   },
+   "download": {
+    "url": "https://raw.githubusercontent.com/maverick-software/sylvana-plugins/main/catalog/packages/zoho-desk-1.2.0.zip",
+    "size": 7703,
+    "sha256": "903d3dd13cc3e99a5ec0ffa22f2afdf00067dc39e83d1aee7287a526a1aa3880"
    }
   }
  ],
